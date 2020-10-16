@@ -1,6 +1,6 @@
 **Table of Contents**
 
--   [*Notes*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={3BB8A102-F402-9501-3CEC-EA8C7A1D6F72}&51&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+-   [Notes](#Notes)
 
     -   [*include .bashrc in .profile/.bash\_profile*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={4C890D66-C3B1-544B-9CC3-F084783E79D1}&28&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
 
