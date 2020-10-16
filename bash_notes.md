@@ -3,8 +3,8 @@
 - [Notes](#Notes)
 
     - [include .bashrc in .profile/.bash_profile](#include-bashrc-in-profilebash_profile)
-    - [include user’s private ~/bin in path](#include .bashrc in .profile/.bash\_profile) 
-    - [Setting prompt content and colors](#Setting prompt content and colors)
+    - [include user’s private ~/bin in path](#include-users-private-bin-in-path) 
+    - [Setting prompt content and colors](#Setting-prompt-content-and-colors)
 
 -   [Scripting](#Scripting)
 
@@ -14,33 +14,33 @@
 
     -   [Paths](#Paths)
 
-        -   [check if file or directory exists](#check if file or directory exists)
-        -   [Convert relative path to absolute](#Convert relative path to absolute)
-        -   [Create directory if it does not exist](#Create directory if it does not exist)
+        -   [check if file or directory exists](#check-if-file-or-directory-exists)
+        -   [Convert relative path to absolute](#Convert-relative-path-to-absolute)
+        -   [Create directory if it does not exist](#Create-directory-if-it-does-not-exist)
 
-    -   [Program control](#Program control)
+    -   [Program control](#Program-control)
 
         -   [If-then-elif-else](#If-then-elif-else)
 
     -   [strings](#strings)
 
-        -   [String comparison](#String comparison)
+        -   [String comparison](#String-comparison)
 
-            -   [Empty strings](#Empty strings)
-            -   [Test command (sh or bash)](#Test command (sh or bash))
-            -   [Pattern matching in bash](#Pattern matching in bash)
+            -   [Empty strings](#Empty-strings)
+            -   [Test command (sh or bash)](#Test-command-sh-or-bash)
+            -   [Pattern matching in bash](#Pattern-matching-in-bash)
 
-        -   [string parsing](#string parsing)
-        -   [File paths](#File paths)
+        -   [string parsing](#string-parsing)
+        -   [File paths](#File-paths)
 
     -   [variables](#variables)
 
-        -   [Check if set or populated](#Check if set or populated)
-        -   [Use variable value in reference to a separate variable](#Use variable value in reference to a separate variable)
-        -   [Variable expansion operators - default if variable not set](#Variable expansion operators - default if variable not set)
+        -   [Check if set or populated](#Check-if-set-or-populated)
+        -   [Use variable value in reference to a separate variable](#Use-variable-value-in-reference-to-a-separate-variable)
+        -   [Variable expansion operators - default if variable not set](#Variable-expansion-operators---default-if-variable-not-set)
 
-    -   [wildcards in scripts](#wildcards in scripts)
-    -   [Getopts (with detailed examples)](#Getopts (with detailed examples))
+    -   [wildcards in scripts](#wildcards-in-scripts)
+    -   [Getopts (with detailed examples)](#Getopts-with-detailed-examples)
 
 # Notes
 
