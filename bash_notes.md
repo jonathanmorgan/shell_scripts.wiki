@@ -2,7 +2,7 @@
 
 - [Notes](#Notes)
 
-    - [include .bashrc in .profile/.bash\_profile](#include .bashrc in .profile/.bash\_profile)
+    - [include .bashrc in .profile/.bash_profile](#include-bashrc-in-profilebash_profile)
     - [include user’s private ~/bin in path](#include .bashrc in .profile/.bash\_profile) 
     - [Setting prompt content and colors](#Setting prompt content and colors)
 
@@ -44,7 +44,7 @@
 
 # Notes
 
-## include .bashrc in .profile/.bash\_profile**
+## include .bashrc in .profile/.bash\_profile
  
     # if running bash
 
