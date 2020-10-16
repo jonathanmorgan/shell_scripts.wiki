@@ -1,64 +1,52 @@
-**Table of Contents**
+# Table of Contents
 
--   [Notes](#Notes)
+- [Notes](#Notes)
 
-    -   [*include .bashrc in .profile/.bash\_profile*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={4C890D66-C3B1-544B-9CC3-F084783E79D1}&28&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+    - [include .bashrc in .profile/.bash\_profile](#include .bashrc in .profile/.bash\_profile)
+    - [include user’s private ~/bin in path](#include .bashrc in .profile/.bash\_profile) 
+    - [Setting prompt content and colors](#Setting prompt content and colors)
 
-    -   [*include user’s private ~/bin in path*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={4C890D66-C3B1-544B-9CC3-F084783E79D1}&3E&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+-   [Scripting](#Scripting)
 
-    -   [*Setting prompt content and colors*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={4C890D66-C3B1-544B-9CC3-F084783E79D1}&4C&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+    - [Numbers](#Numbers)
 
--   [*Scripting*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={5D752DA3-BDF8-E045-9520-5C85F33008A1}&20&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+        - [Arithmetic](#Arithmetic)
 
-    -   [*Numbers*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={ACF3A3B5-0147-4106-26BB-6C2B6A311A19}&77&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+    -   [Paths](#Paths)
 
-        -   [*Arithmetic*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={ACF3A3B5-0147-4106-26BB-6C2B6A311A19}&E2&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+        -   [check if file or directory exists](#check if file or directory exists)
+        -   [Convert relative path to absolute](#Convert relative path to absolute)
+        -   [Create directory if it does not exist](#Create directory if it does not exist)
 
-    -   [*Paths*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={A009323D-E25C-F50D-341D-AD87DD0E3E28}&A&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+    -   [Program control](#Program control)
 
-        -   [*check if file or directory exists*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={3BB8A102-F402-9501-3CEC-EA8C7A1D6F72}&82&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+        -   [If-then-elif-else](#If-then-elif-else)
 
-        -   [*Convert relative path to absolute*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={72B4F94B-E0A7-B60E-2702-23C8DF8FB07B}&E1&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+    -   [strings](#strings)
 
-        -   [*Create directory if it does not exist*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={AEFF715B-1B69-0F03-307A-58C515334028}&EB&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+        -   [String comparison](#String comparison)
 
-    -   [*Program control*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={ACF3A3B5-0147-4106-26BB-6C2B6A311A19}&F3&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+            -   [Empty strings](#Empty strings)
+            -   [Test command (sh or bash)](#Test command (sh or bash))
+            -   [Pattern matching in bash](#Pattern matching in bash)
 
-        -   [*If-then-elif-else*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={ACF3A3B5-0147-4106-26BB-6C2B6A311A19}&F6&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+        -   [string parsing](#string parsing)
+        -   [File paths](#File paths)
 
-    -   [*strings*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={F9FD751A-F35D-5704-29B9-658AEC0C6F8E}&B&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+    -   [variables](#variables)
 
-        -   [*String comparison*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={F9FD751A-F35D-5704-29B9-658AEC0C6F8E}&19&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
+        -   [Check if set or populated](#Check if set or populated)
+        -   [Use variable value in reference to a separate variable](#Use variable value in reference to a separate variable)
+        -   [Variable expansion operators - default if variable not set](#Variable expansion operators - default if variable not set)
 
-            -   [*Empty strings*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={A009323D-E25C-F50D-341D-AD87DD0E3E28}&A8&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-            -   [*Test command (sh or bash)*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={A009323D-E25C-F50D-341D-AD87DD0E3E28}&6B&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-            -   [*Pattern matching in bash*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={F9FD751A-F35D-5704-29B9-658AEC0C6F8E}&D9&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-        -   [*string parsing*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={3BB8A102-F402-9501-3CEC-EA8C7A1D6F72}&8E&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-        -   [*File paths*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={ACF3A3B5-0147-4106-26BB-6C2B6A311A19}&B0&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-    -   [*variables*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={5D752DA3-BDF8-E045-9520-5C85F33008A1}&92&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-        -   [*Check if set or populated*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={F9FD751A-F35D-5704-29B9-658AEC0C6F8E}&36&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-        -   [*Use variable value in reference to a separate variable*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={F9FD751A-F35D-5704-29B9-658AEC0C6F8E}&46&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-        -   [*Variable expansion operators - default if variable not set*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={3BB8A102-F402-9501-3CEC-EA8C7A1D6F72}&A1&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-    -   [*wildcards in scripts*](onenote:#Linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={5D752DA3-BDF8-E045-9520-5C85F33008A1}&B1&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
-    -   [*Getopts (with detailed examples)*](onenote:#linux%20-%20bash%20notes&section-id={6339CBF0-709A-8047-8585-3422990ACD71}&page-id={B47CA0EA-0DE5-4629-A3D2-33A0D161ACB0}&object-id={2C4222FC-7763-150D-22AB-04A2E7216230}&17&base-path=https://d.docs.live.net/dabe9e7f908a74e9/Documents/technology_notes/linux.one)
-
- 
+    -   [wildcards in scripts](#wildcards in scripts)
+    -   [Getopts (with detailed examples)](#Getopts (with detailed examples))
 
 # Notes
 
 ## include .bashrc in .profile/.bash\_profile**
  
-\# if running bash
+# if running bash
 
 if \[ -n "$BASH\_VERSION" \]; then
 
