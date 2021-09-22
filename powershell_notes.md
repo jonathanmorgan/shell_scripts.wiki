@@ -1,139 +1,141 @@
 powershell notes:
 
+# Basics
+
+- tutorials:
+
+    - https://www.varonis.com/blog/windows-powershell-tutorials/
+
 - development:
 
     - VS Code is fine
     - can try PowerShell ISE (https://www.varonis.com/blog/windows-powershell-tutorials/)
 
-- basics:
-
-    - https://www.varonis.com/blog/windows-powershell-tutorials/
-    - 
-
 - running powershell scripts: https://adamtheautomator.com/run-powershell-script/
-- parameters:
-
-    - basics: https://jmmv.dev/2020/10/powershell-cmdlet-params.html
-    - parameters must be first in script.
-    - I can't get defaults to work... so set defaults later.
-    - types of parameters: https://docs.microsoft.com/en-us/powershell/scripting/developer/cmdlet/types-of-cmdlet-parameters?view=powershell-7.1
-    - Example:
-
-            #==============================================================================#
-            # parameters - must be at top of script (no code between top and "Param").
-            #==============================================================================#
-
-            #[CmdletBinding()]
-            Param(
-                [Parameter(HelpMessage="Turn on debug messages.")]
-                [switch]$DebugFlag,
-                [Parameter(HelpMessage="Clean up after a test run.")]
-                [switch] $CleanupFlag,
-                [Parameter(HelpMessage="The path where you want output file stored.")]
-                [string] $OutputFile
-            )
-
-            # store parameters in expected variables
-            $start_date_time_stamp = Get-Date -UFormat "%Y-%m-%d_%H-%M-%S"
-            $debug_flag = $DebugFlag
-            $cleanup_flag = $CleanupFlag
-            if ( $OutputFile )
-            {
-                $output_file_path = $OutputFile
-            }
-            else
-            {
-                $output_file_path = ".\${start_date_time_stamp}-logging_test.tsv"
-            }
-
-            Write-Host "params: debug_flag = ${debug_flag}; cleanup_flag = ${cleanup_flag}; output_file_path = ${output_file_path}"
-
 - operators: https://ss64.com/ps/syntax-operators.html
-- special characters: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_special_characters?view=powershell-7.1
-- variables:
-
-    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_variables?view=powershell-7.1
-    - PowerShell string interpolation syntax
-
-        - variable reference syntax is just like bash: ${var_name}
-        - https://stackoverflow.com/questions/60323111/powershell-string-interpolation-syntax
-        
-    - check for empty:
-    
-        - https://stackoverflow.com/questions/3159949/in-powershell-how-do-i-test-whether-or-not-a-specific-variable-exists-in-global
-        - https://mcpmag.com/articles/2015/12/14/test-variables-in-powershell.aspx
-        - https://thinkpowershell.com/test-powershell-variable-for-null-empty-string-and-white-space/
-        - Example (Get-Variable):
-        
-                if ( -not ( Get-Variable 'ok_to_process' -Scope 'Global' -ErrorAction 'Ignore') )
-                {
-                    $ok_to_process = $true
-                }
-
-    - Variable Contexts/Scopes:
-    
-        - Global
-        - Local
-        - Script - this is variables declared in the body of a powershell script (global to the script, but not "Global").
-        
-            - In a function, to reference a variable declared outside the function's scope, add the scope to the beginning of the variable name, separated by a colon. Example:
-            
-                    # not OK to process
-                    function add_error( $message_IN )
-                    {
-                        # declare variables
-
-                        # not OK to process
-                        $Script:ok_to_process = $false
-
-                        # store error message
-                        if ( $Script:error_message -ne $null )
-                        {
-                            $Script:error_message = "$Script:error_message`n${message_in}"
-                        }
-                        else
-                        {
-                            $Script:error_message = "${message_in}"
-                        }
-
-                        # DEBUG
-                        if ( $Script:debug_flag -eq $true )
-                        {
-                            # output message
-                            Write-Host "Error added ( ok_to_process = $Script:ok_to_process ): ${message_in}"
-                            Write-Host "error_message:`n${Script:error_message_OUT}"
-                        }
-
-                    } #-- END function add_error() --#
-                    
-            - Notes:
-            
-                - https://stackoverflow.com/questions/46916606/powershell-persist-variable-outside-of-function
-                - https://stackoverflow.com/questions/12535419/setting-a-global-powershell-variable-from-a-function-where-the-global-variable-n
-                
-                    
-- $null:
-
-    - https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-null?view=powershell-7.1
-
-- dates:
-
-    - Get-Date (like unix "time"): https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-date?view=powershell-7.1
-    - Example with unix-style format string:
-
-            Get-Date -UFormat "%Y-%m-%d_%H-%M-%S"  # 2021-09-22_10-41-12
-
-    - Example with built-in ISO-8601 format:
-
-            Get-Date -Format "o"  # 2017-08-15T12:10:34.4443084+03:00
-
-        - from https://stackoverflow.com/questions/45689471/windows-iso-8601-timestamp
-
 - Naming conventions:
 
     - https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/capitalization-conventions
     - https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/code-layout-and-formatting
     - https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/naming-conventions
+
+
+# Script Parameters
+
+- basics: https://jmmv.dev/2020/10/powershell-cmdlet-params.html
+- parameters must be first in script.
+- I can't get defaults to work... so set defaults later.
+- types of parameters: https://docs.microsoft.com/en-us/powershell/scripting/developer/cmdlet/types-of-cmdlet-parameters?view=powershell-7.1
+- Example:
+
+        #==============================================================================#
+        # parameters - must be at top of script (no code between top and "Param").
+        #==============================================================================#
+
+        #[CmdletBinding()]
+        Param(
+            [Parameter(HelpMessage="Turn on debug messages.")]
+            [switch]$DebugFlag,
+            [Parameter(HelpMessage="Clean up after a test run.")]
+            [switch] $CleanupFlag,
+            [Parameter(HelpMessage="The path where you want output file stored.")]
+            [string] $OutputFile
+        )
+
+        # store parameters in expected variables
+        $start_date_time_stamp = Get-Date -UFormat "%Y-%m-%d_%H-%M-%S"
+        $debug_flag = $DebugFlag
+        $cleanup_flag = $CleanupFlag
+        if ( $OutputFile )
+        {
+            $output_file_path = $OutputFile
+        }
+        else
+        {
+            $output_file_path = ".\${start_date_time_stamp}-logging_test.tsv"
+        }
+
+        Write-Host "params: debug_flag = ${debug_flag}; cleanup_flag = ${cleanup_flag}; output_file_path = ${output_file_path}"
+
+# Variables
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_variables?view=powershell-7.1
+- PowerShell string interpolation syntax
+
+    - variable reference syntax is just like bash: ${var_name}
+    - https://stackoverflow.com/questions/60323111/powershell-string-interpolation-syntax
+    
+- check for empty:
+
+    - https://stackoverflow.com/questions/3159949/in-powershell-how-do-i-test-whether-or-not-a-specific-variable-exists-in-global
+    - https://mcpmag.com/articles/2015/12/14/test-variables-in-powershell.aspx
+    - https://thinkpowershell.com/test-powershell-variable-for-null-empty-string-and-white-space/
+    - Example (Get-Variable):
+    
+            if ( -not ( Get-Variable 'ok_to_process' -Scope 'Global' -ErrorAction 'Ignore') )
+            {
+                $ok_to_process = $true
+            }
+
+- Variable Contexts/Scopes:
+
+    - Global
+    - Local
+    - Script - this is variables declared in the body of a powershell script (global to the script, but not "Global").
+    
+        - In a function, to reference a variable declared outside the function's scope, add the scope to the beginning of the variable name, separated by a colon. Example:
+        
+                # not OK to process
+                function add_error( $message_IN )
+                {
+                    # declare variables
+
+                    # not OK to process
+                    $Script:ok_to_process = $false
+
+                    # store error message
+                    if ( $Script:error_message -ne $null )
+                    {
+                        $Script:error_message = "$Script:error_message`n${message_in}"
+                    }
+                    else
+                    {
+                        $Script:error_message = "${message_in}"
+                    }
+
+                    # DEBUG
+                    if ( $Script:debug_flag -eq $true )
+                    {
+                        # output message
+                        Write-Host "Error added ( ok_to_process = $Script:ok_to_process ): ${message_in}"
+                        Write-Host "error_message:`n${Script:error_message_OUT}"
+                    }
+
+                } #-- END function add_error() --#
+                
+        - Notes:
+        
+            - https://stackoverflow.com/questions/46916606/powershell-persist-variable-outside-of-function
+            - https://stackoverflow.com/questions/12535419/setting-a-global-powershell-variable-from-a-function-where-the-global-variable-n
+                
+- $null:
+
+    - https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-null?view=powershell-7.1
+
+# Dates
+
+- Get-Date (like unix "time"): https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-date?view=powershell-7.1
+- Example with unix-style format string:
+
+        Get-Date -UFormat "%Y-%m-%d_%H-%M-%S"  # 2021-09-22_10-41-12
+
+- Example with built-in ISO-8601 format:
+
+        Get-Date -Format "o"  # 2017-08-15T12:10:34.4443084+03:00
+
+    - from https://stackoverflow.com/questions/45689471/windows-iso-8601-timestamp
+
+# User information
 
 - SID is unique ID for user.
 - get SID of user:
@@ -157,24 +159,9 @@ powershell notes:
             $user_sid = $user_info.User.Value
             Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
 
-- functions:
+# Strings
 
-    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-7.1
-    - https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1
-    - function return:
-    
-        - https://theitbros.com/powershell-function-return/
-        - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-7.1
-        
-
-arrays
-
-- about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
-- arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
-- more info: https://www.varonis.com/blog/powershell-array/
-
-string processing:
-
+- special characters: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_special_characters?view=powershell-7.1
 - quoting rules: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules?view=powershell-7.1
 
     - single-quotes are verbatim, double-quotes are interpreted.
@@ -214,10 +201,29 @@ string processing:
 
     - https://mikefrobbins.com/2014/03/28/powershell-output-the-result-of-a-command-and-assign-it-to-a-variable-in-one-line/
     - https://stackoverflow.com/questions/10072911/store-a-cmdlets-result-value-in-a-variable-in-powershell
-    
-program control:
+
+# Arrays
+
+- about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
+- arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
+- more info: https://www.varonis.com/blog/powershell-array/
+
+# Directories
+
+- Get current working directory: `Get-Location`    
+
+# Program Control:
 
 - if/then/else
 
     - https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-if?view=powershell-7.1
     - https://adamtheautomator.com/powershell-if-else/
+    
+# Functions
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-7.1
+- https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1
+- function return:
+
+    - https://theitbros.com/powershell-function-return/
+    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-7.1
