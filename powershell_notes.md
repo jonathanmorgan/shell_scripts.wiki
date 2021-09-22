@@ -43,7 +43,7 @@ powershell notes:
             }
             else
             {
-                $output_file_path = ".\${start_date_time_stamp}-fti_logging_test.tsv"
+                $output_file_path = ".\${start_date_time_stamp}-logging_test.tsv"
             }
 
             Write-Host "params: debug_flag = ${debug_flag}; cleanup_flag = ${cleanup_flag}; output_file_path = ${output_file_path}"
