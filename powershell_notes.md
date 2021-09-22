@@ -134,19 +134,19 @@ powershell notes:
 
     - Example with WHOAMI command:
 
-        # get current user SID and username
-        $user_info = WHOAMI /USER /FO CSV /NH
-        $user_info_items = $user_info.Split( "," )
-        $user_username = $user_info_items[ 0 ].Replace( "`"", "" )
-        $user_sid = $user_info_items[ 1 ].Replace( "`"", "" )   
-        Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
+            # get current user SID and username
+            $user_info = WHOAMI /USER /FO CSV /NH
+            $user_info_items = $user_info.Split( "," )
+            $user_username = $user_info_items[ 0 ].Replace( "`"", "" )
+            $user_sid = $user_info_items[ 1 ].Replace( "`"", "" )   
+            Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
 
     - Example with [System.Security.Principal.WindowsIdentity]:
     
-        $user_info = [System.Security.Principal.WindowsIdentity]::GetCurrent()
-        $user_username = $user_info.Name
-        $user_sid = $user_info.User.Value
-        Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
+            $user_info = [System.Security.Principal.WindowsIdentity]::GetCurrent()
+            $user_username = $user_info.Name
+            $user_sid = $user_info.User.Value
+            Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
 
 - functions:
 
