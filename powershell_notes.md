@@ -119,6 +119,15 @@ powershell notes:
 - dates:
 
     - Get-Date (like unix "time"): https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-date?view=powershell-7.1
+    - Example with unix-style format string:
+
+            Get-Date -UFormat "%Y-%m-%d_%H-%M-%S"  # 2021-09-22_10-41-12
+
+    - Example with built-in ISO-8601 format:
+
+            Get-Date -Format "o"  # 2017-08-15T12:10:34.4443084+03:00
+
+        - from https://stackoverflow.com/questions/45689471/windows-iso-8601-timestamp
 
 - Naming conventions:
 
