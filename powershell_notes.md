@@ -135,30 +135,6 @@ powershell notes:
 
     - from https://stackoverflow.com/questions/45689471/windows-iso-8601-timestamp
 
-# User information
-
-- SID is unique ID for user.
-- get SID of user:
-
-    - https://www.optimizationcore.com/scripting/ways-get-current-logged-user-powershell/
-    - https://stackoverflow.com/questions/2085744/how-do-i-get-the-current-username-in-windows-powershell
-
-    - Example with WHOAMI command:
-
-            # get current user SID and username
-            $user_info = WHOAMI /USER /FO CSV /NH
-            $user_info_items = $user_info.Split( "," )
-            $user_username = $user_info_items[ 0 ].Replace( "`"", "" )
-            $user_sid = $user_info_items[ 1 ].Replace( "`"", "" )   
-            Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
-
-    - Example with [System.Security.Principal.WindowsIdentity]:
-    
-            $user_info = [System.Security.Principal.WindowsIdentity]::GetCurrent()
-            $user_username = $user_info.Name
-            $user_sid = $user_info.User.Value
-            Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
-
 # Strings
 
 - special characters: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_special_characters?view=powershell-7.1
@@ -227,3 +203,36 @@ powershell notes:
 
     - https://theitbros.com/powershell-function-return/
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-7.1
+
+# User information
+
+- SID is unique ID for user.
+- get SID of user:
+
+    - https://www.optimizationcore.com/scripting/ways-get-current-logged-user-powershell/
+    - https://stackoverflow.com/questions/2085744/how-do-i-get-the-current-username-in-windows-powershell
+
+    - Example with WHOAMI command:
+
+            # get current user SID and username
+            $user_info = WHOAMI /USER /FO CSV /NH
+            $user_info_items = $user_info.Split( "," )
+            $user_username = $user_info_items[ 0 ].Replace( "`"", "" )
+            $user_sid = $user_info_items[ 1 ].Replace( "`"", "" )   
+            Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
+
+    - Example with [System.Security.Principal.WindowsIdentity]:
+    
+            $user_info = [System.Security.Principal.WindowsIdentity]::GetCurrent()
+            $user_username = $user_info.Name
+            $user_sid = $user_info.User.Value
+            Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
+
+# System Information
+
+- system name and FQDN:
+
+        # system information
+        $system_name = hostname
+        $system_dns_info = [System.Net.Dns]::GetHostByName( "${system_name}" )
+        $system_fqdn = $system_dns_info.HostName
