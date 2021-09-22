@@ -7,3 +7,4 @@ This repository contains:
 - This wiki, which includes:
 
     - [[bash_notes]]
+    - [[powershell_notes]]
