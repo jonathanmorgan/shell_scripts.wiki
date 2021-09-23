@@ -205,6 +205,17 @@ powershell notes:
     - PowerShell team saying to use `&` rather than `Invoke-Expression`: https://devblogs.microsoft.com/powershell/invoke-expression-considered-harmful/
     - discussion: https://www.vistax64.com/threads/invoke-expression-vs.109699/
 
+- `& $command_name $param_list`
+
+    - `&` command accepts the string name of the command you want to run, and then a list of the params you want to pass to the command. It returns the output from execution of the command.
+    - this is more secure (less threat of command injection).
+    - Example:
+
+            $test_command = "mkdir"
+            $test_args = @( "test3" )
+            $test_output = & $test_command $test_args
+            Write-Host "command output (test3): ${test_output}"
+
 - `Invoke-Expression`
 
     - Example: `Invoke-Expression $command_text`
