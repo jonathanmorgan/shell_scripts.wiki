@@ -295,6 +295,11 @@ powershell notes:
 
     - microsoft doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item?view=powershell-7.1
 
+- Append to file:
+
+    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/add-content?view=powershell-7.1
+    - example: `Add-Content -Path "${Script:output_file_path}" -Value "${command_log_line}"`
+
 - Replace existing contents with new information:
 
     - `Set-Content`
