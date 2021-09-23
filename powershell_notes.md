@@ -350,7 +350,7 @@ powershell notes:
     
         - microsoft doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/out-file?view=powershell-7.1
 
-- `Export-CSV`, for dictionaries of values, one to a row:
+- `Export-CSV`, for lists of powershell "objects", one list to a row:
 
     - https://stackoverflow.com/questions/53486130/powershell-add-content-with-multiple-variables-to-columns    
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.1
