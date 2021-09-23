@@ -196,14 +196,7 @@ powershell notes:
 
 - Get current working directory: `Get-Location`    
 
-# Running commands in variables
-
-- `&` vs. `Invoke-Expression`:
-
-    - code: https://stackoverflow.com/questions/3592851/executing-a-command-stored-in-a-variable-from-powershell
-    - https://stackoverflow.com/questions/50018274/why-does-invoke-operator-and-invoke-expression-produce-different-results-for
-    - PowerShell team saying to use `&` rather than `Invoke-Expression`: https://devblogs.microsoft.com/powershell/invoke-expression-considered-harmful/
-    - discussion: https://www.vistax64.com/threads/invoke-expression-vs.109699/
+# Running commands stored in variables
 
 - `& $command_name $param_list`
 
@@ -218,8 +211,16 @@ powershell notes:
 
 - `Invoke-Expression`
 
+    - Just treats the string passed to it as a complete command, including parsing arguments by splitting on spaces.
     - Example: `Invoke-Expression $command_text`
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-expression?view=powershell-7.1
+
+- `&` vs. `Invoke-Expression`:
+
+    - code: https://stackoverflow.com/questions/3592851/executing-a-command-stored-in-a-variable-from-powershell
+    - https://stackoverflow.com/questions/50018274/why-does-invoke-operator-and-invoke-expression-produce-different-results-for
+    - PowerShell team saying to use `&` rather than `Invoke-Expression`: https://devblogs.microsoft.com/powershell/invoke-expression-considered-harmful/
+    - discussion: https://www.vistax64.com/threads/invoke-expression-vs.109699/
 
 - Capturing output of a command
 
