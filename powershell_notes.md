@@ -19,6 +19,7 @@ powershell notes:
     - https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/code-layout-and-formatting
     - https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/naming-conventions
 
+- check powershell version: https://adamtheautomator.com/powershell-version/
 
 # Script Parameters
 
@@ -293,12 +294,36 @@ powershell notes:
 - overview: https://devblogs.microsoft.com/powershell-community/how-to-send-output-to-a-file/
 - `New-Item` - to create a new file (including before you can append anything to the file): `New-Item`
 
+    - Example:
+
+            New-Item -Path "${output_folder_path}" -Name "${output_file_name}" -ItemType "file" -Value "${test_output}`n"
+
     - microsoft doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item?view=powershell-7.1
 
 - Append to file:
 
-    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/add-content?view=powershell-7.1
-    - example: `Add-Content -Path "${Script:output_file_path}" -Value "${command_log_line}"`
+    - `Add-Content`
+
+        - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/add-content?view=powershell-7.1
+        - example: `Add-Content -Path "${Script:output_file_path}" -Value "${command_log_line}"`
+        - note: fails if file is opened for read (by anti-virus, for example, or other file scanner). If you run into this problem, can use `Out-File -Append`
+
+            - known issue: https://github.com/PowerShell/PowerShell/issues/5924 
+            - fix merged into powershell in 2018 (sigh): https://github.com/PowerShell/PowerShell/pull/8091
+
+    - `Out-File -Append`
+
+        - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/out-file?view=powershell-7.1
+        - example: `Out-File -FilePath "${Script:output_file_path}" -Append -InputObject $command_log_line -Encoding UTF8`
+        - more notes:
+
+            - if output of string above is strange - space between each character in string.
+
+                - related to encoding?: https://adamtheautomator.com/out-file/
+                - adding ` -Encoding UTF8` does indeed fix it... not sure why.
+
+            - https://adamtheautomator.com/out-file/
+            - https://www.computerperformance.co.uk/powershell/file-outfile/
 
 - Replace existing contents with new information:
 
