@@ -311,4 +311,4 @@ powershell notes:
     
         - microsoft doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/out-file?view=powershell-7.1
 
-- Export-CSV, for dictionaries of values, one to a row: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.1
+- `Export-CSV`, for dictionaries of values, one to a row: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.1
