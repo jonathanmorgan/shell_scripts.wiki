@@ -171,6 +171,13 @@ powershell notes:
 - parsing strings with delimiters:
 
     - https://www.mssqltips.com/sqlservertip/5427/parsing-strings-from-delimiters-in-powershell/
+    
+        - use the "<string>.Split( "<delimiter>" ) function to turn a string with an item delimiter character or string into an array of the items.
+        
+            - Example splitting on space: `$command_token_list = $command_in.Split( " " )`
+            
+        - also include "Replace()" examples.
+    
     - https://devblogs.microsoft.com/powershell/parsing-text-with-powershell-1-3/
     
 - storing result of commands in variables:
@@ -187,6 +194,28 @@ powershell notes:
 # Directories
 
 - Get current working directory: `Get-Location`    
+
+# Running commands in variables
+
+- `&` vs. `Invoke-Expression`:
+
+    - code: https://stackoverflow.com/questions/3592851/executing-a-command-stored-in-a-variable-from-powershell
+    - https://stackoverflow.com/questions/50018274/why-does-invoke-operator-and-invoke-expression-produce-different-results-for
+    - PowerShell team saying to use `&` rather than `Invoke-Expression`: https://devblogs.microsoft.com/powershell/invoke-expression-considered-harmful/
+    - discussion: https://www.vistax64.com/threads/invoke-expression-vs.109699/
+
+- `Invoke-Expression`
+
+    - Example: `Invoke-Expression $command_text`
+    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-expression?view=powershell-7.1
+
+- Capturing output of a command
+
+    - essentially, just assign the result of the command invocation to a variable (Powershell > bash here, I think).
+    - Links:
+    
+        - discussion and notes: https://stackoverflow.com/questions/8097354/how-do-i-capture-the-output-into-a-variable-from-an-external-process-in-powershe
+        - https://stackoverflow.com/questions/8423368/how-to-capture-output-in-a-variable-rather-than-a-logfile
 
 # Program Control:
 
@@ -236,3 +265,45 @@ powershell notes:
         $system_name = hostname
         $system_dns_info = [System.Net.Dns]::GetHostByName( "${system_name}" )
         $system_fqdn = $system_dns_info.HostName
+        
+    - Notes and examples:
+    
+        - from https://adamtheautomator.com/powershell-get-computer-name/ - also includes other options.
+        - https://www.powershellbros.com/powershell-tip-of-the-week-get-fqdn/
+        - https://techibee.com/powershell/powershell-get-fqdn-of-local-or-remote-computer/1742
+
+- system name from environment variable: `$env:computername`
+
+    - from https://devblogs.microsoft.com/scripting/powertip-use-powershell-to-get-computer-name/
+    - beware - environment variable could be changed by user or other programs...
+
+# Output
+
+## to screen - `Write-Host`
+
+- use `Write-Host`.
+- Example code:
+
+        Write-Host "log line: ${test_output}"
+        
+- Documentation: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-host?view=powershell-7.1
+
+## to file
+
+- overview: https://devblogs.microsoft.com/powershell-community/how-to-send-output-to-a-file/
+- `New-Item` - to create a new file (including before you can append anything to the file): `New-Item`
+
+    - microsoft doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item?view=powershell-7.1
+
+- Replace existing contents with new information:
+
+    - `Set-Content`
+
+        - microsoft doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-content?view=powershell-7.1
+        - more examples: https://adamtheautomator.com/powershell-write-to-file/
+        
+    - `Out-File`
+    
+        - microsoft doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/out-file?view=powershell-7.1
+
+- Export-CSV, for dictionaries of values, one to a row: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.1
