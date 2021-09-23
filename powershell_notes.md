@@ -1,5 +1,3 @@
-powershell notes:
-
 # Basics
 
 - tutorials:
