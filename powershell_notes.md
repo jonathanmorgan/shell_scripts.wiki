@@ -229,9 +229,11 @@ powershell notes:
         - discussion and notes: https://stackoverflow.com/questions/8097354/how-do-i-capture-the-output-into-a-variable-from-an-external-process-in-powershe
         - https://stackoverflow.com/questions/8423368/how-to-capture-output-in-a-variable-rather-than-a-logfile
 
-# Program Control:
+# Program Control
 
-- if/then/else
+## if-then-else
+
+- notes:
 
     - https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-if?view=powershell-7.1
     - https://adamtheautomator.com/powershell-if-else/
