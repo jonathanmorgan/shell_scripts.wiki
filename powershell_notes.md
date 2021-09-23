@@ -6,8 +6,8 @@
 
 - development:
 
-    - VS Code is fine
-    - can try PowerShell ISE (https://www.varonis.com/blog/windows-powershell-tutorials/)
+    - use VS Code with "PowerShell" extension.
+    - PowerShell ISE is old, no longer updated (https://www.varonis.com/blog/windows-powershell-tutorials/)
 
 - running powershell scripts: https://adamtheautomator.com/run-powershell-script/
 - operators: https://ss64.com/ps/syntax-operators.html
