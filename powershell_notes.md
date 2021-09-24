@@ -240,6 +240,7 @@
 
 ## for-each
 
+- `ForEach-Object` commandlet: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/foreach-object?view=powershell-7.1
 - basic syntax: https://teckangaroo.com/what-is-percentage-sign-in-powershell/
 - % notation:
 
