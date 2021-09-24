@@ -195,9 +195,22 @@
 - arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
 - more info: https://www.varonis.com/blog/powershell-array/
 
-# Directories
+# Directories and Files
 
-- Get current working directory: `Get-Location`    
+- Get current working directory: `Get-Location`
+- Equivalent of "touch"ing a file:
+
+    - https://superuser.com/questions/502374/equivalent-of-linux-touch-to-create-an-empty-file-with-powershell
+    - https://superuser.com/questions/10426/windows-equivalent-of-the-linux-command-touch
+    - https://www.shellhacks.com/windows-touch-command-equivalent/
+
+- Check if file exists:
+
+    - many options, including `Test-Path`: https://adamtheautomator.com/powershell-check-if-file-exists/
+    - `Test-Path`: https://shellgeek.com/powershell-check-if-file-exists/
+
+- Copy file - `Copy-Item`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/copy-item?view=powershell-7.1
+- Move file - `Move-Item`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/move-item?view=powershell-7.1
 
 # Running commands stored in variables
 
