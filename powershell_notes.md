@@ -3,6 +3,7 @@
 - tutorials:
 
     - https://www.varonis.com/blog/windows-powershell-tutorials/
+    - https://www.powershelladmin.com/wiki/Main_Page
 
 - development:
 
@@ -352,3 +353,39 @@
 
     - https://stackoverflow.com/questions/53486130/powershell-add-content-with-multiple-variables-to-columns    
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.1
+
+# Create random data
+
+- `New-RandomData` commandlet - good function that does everything for you:
+
+    - code, and basic usage: https://www.powershelladmin.com/wiki/Create_cryptographically_secure_and_pseudorandom_data_with_PowerShell
+    - source code:
+
+        - from original coder: https://www.powershelladmin.com/w/images/7/78/New-RandomData.ps1.txt
+        - in this repo: https://github.com/jonathanmorgan/shell_scripts/blob/main/powershell/New-RandomData.ps1
+
+    - Examples:
+
+        - 1 MB random file: `New-RandomData -Path "${file_folder_path}" -BaseName "${file_name_in}" -Size $file_byte_count -Extension ".txt"`
+        - 128 byte random string: `$file_line = New-RandomData -Size 128 -StreamToSTDOUT`
+
+- byte-by-byte using Get-Random (very slow):
+
+    - Example:
+
+            [Byte[]] $out = @()
+            0..2047 | % {$out += Get-Random -Minimum 0 -Maximum 255}
+            [System.IO.File]::WriteAllBytes("myrandomfiletest", $out)
+
+        - from: https://stackoverflow.com/questions/533636/generating-random-files-in-windows
+
+- more options (most are long, complicated scripts I couldn't understand):
+
+    - good overview of many options: http://vcloud-lab.com/entries/powershell/microsoft-powershell-generate-random-anything-filename--temppath--guid--password- 
+    - https://stackoverflow.com/questions/533636/generating-random-files-in-windows
+    - https://barreto.home.blog/2017/02/13/using-powershell-to-generate-a-large-test-csv-file-with-random-data/
+    - https://www.reddit.com/r/PowerShell/comments/nfkevf/powershell_to_generate_a_large_test_csv_file_with/
+    - using fsutil (just writes 0s to file): https://www.windows-commandline.com/how-to-create-large-dummy-file/
+    - generate lots of files in a loop (powershell): https://bielaszka.com/how-to-generate-large-files-with-random-content-in-powershell/
+
+- you 
