@@ -203,16 +203,37 @@
     - https://superuser.com/questions/10426/windows-equivalent-of-the-linux-command-touch
     - https://www.shellhacks.com/windows-touch-command-equivalent/
 
-- Get current working directory: `Get-Location`
-- Check if file exists:
+## Get-Location
 
-    - many options, including `Test-Path`: https://adamtheautomator.com/powershell-check-if-file-exists/
-    - `Test-Path`: https://shellgeek.com/powershell-check-if-file-exists/
-    - `Test-Path` example for file, no wildcards:
+- Get current working directory: `Get-Location`
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-location?view=powershell-7.1
+
+## Test-Path
+
+- `Test-Path` - check if file exists:
+
+    - Documentation:
+
+        - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-path?view=powershell-7.1
+        - https://adamtheautomator.com/powershell-test-path/
+        - https://shellgeek.com/powershell-check-if-file-exists/
+
+    - `Test-Path` example for file, no wildcards (`-LiteralPath`, if wildcards, use `-Path`):
 
             $does_file_exist = Test-Path -LiteralPath "${my_text_file_path}" -PathType Leaf
 
+    - `Test-Path` example for folder, no wildcards (`-LiteralPath`, if wildcards, use `-Path`):
+
+            $does_folder_exist = Test-Path -LiteralPath "${my_folder_path}"
+
+- other options, including `Test-Path`: https://adamtheautomator.com/powershell-check-if-file-exists/
+
+## Copy-Item
+
 - Copy file - `Copy-Item`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/copy-item?view=powershell-7.1
+
+## Move-Item
+
 - Move file - `Move-Item`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/move-item?view=powershell-7.1
 
 # Running commands stored in variables
