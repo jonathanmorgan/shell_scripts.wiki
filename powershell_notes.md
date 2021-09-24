@@ -237,7 +237,14 @@
 
     - https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-if?view=powershell-7.1
     - https://adamtheautomator.com/powershell-if-else/
-    
+
+## for-each
+
+- basic syntax: https://teckangaroo.com/what-is-percentage-sign-in-powershell/
+- % notation:
+
+    - https://social.technet.microsoft.com/Forums/windowsserver/en-US/816d1763-6d9e-4c03-b2dd-2fe13507ca88/what-does-quotquot-mean-in-powershell-syntax
+
 # Functions
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-7.1
