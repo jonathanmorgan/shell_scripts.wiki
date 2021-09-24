@@ -208,6 +208,9 @@
 
     - many options, including `Test-Path`: https://adamtheautomator.com/powershell-check-if-file-exists/
     - `Test-Path`: https://shellgeek.com/powershell-check-if-file-exists/
+    - `Test-Path` example for file, no wildcards:
+
+            $does_file_exist = Test-Path -LiteralPath "${my_text_file_path}" -PathType Leaf
 
 - Copy file - `Copy-Item`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/copy-item?view=powershell-7.1
 - Move file - `Move-Item`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/move-item?view=powershell-7.1
