@@ -11,7 +11,11 @@
     - PowerShell ISE is old, no longer updated (https://www.varonis.com/blog/windows-powershell-tutorials/)
 
 - running powershell scripts: https://adamtheautomator.com/run-powershell-script/
-- operators: https://ss64.com/ps/syntax-operators.html
+- operators:
+
+    - official M$ doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.1
+    - https://ss64.com/ps/syntax-operators.html
+
 - Naming conventions:
 
     - https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/capitalization-conventions
