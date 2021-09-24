@@ -197,13 +197,13 @@
 
 # Directories and Files
 
-- Get current working directory: `Get-Location`
 - Equivalent of "touch"ing a file:
 
     - https://superuser.com/questions/502374/equivalent-of-linux-touch-to-create-an-empty-file-with-powershell
     - https://superuser.com/questions/10426/windows-equivalent-of-the-linux-command-touch
     - https://www.shellhacks.com/windows-touch-command-equivalent/
 
+- Get current working directory: `Get-Location`
 - Check if file exists:
 
     - many options, including `Test-Path`: https://adamtheautomator.com/powershell-check-if-file-exists/
@@ -426,3 +426,47 @@
     - https://www.reddit.com/r/PowerShell/comments/nfkevf/powershell_to_generate_a_large_test_csv_file_with/
     - using fsutil (just writes 0s to file): https://www.windows-commandline.com/how-to-create-large-dummy-file/
     - generate lots of files in a loop (powershell): https://bielaszka.com/how-to-generate-large-files-with-random-content-in-powershell/
+
+# xcopy (and rsync)
+
+## xcopy
+
+Documentation:
+
+- https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/xcopy
+- https://adamtheautomator.com/xcopy/
+
+Arguments:
+
+- /s = subdirectories
+- /e = include empty folders
+- /k = preserve read-only
+- /r = copies read-only files
+- /h = copies hidden and system files.
+- /o = copies file ownership and DACL
+- /x = copies file audit and SACL, also implies /o
+- /y = suppresses prompting
+- /z = copies over a network in restartable mode
+- /b = copies symbolic link instead of files
+- /i = create destination if it does not exist.
+
+xcopy a: b: /s /e /h /i /y (/z /b /x)
+
+## rsync
+
+- a - archive (-rlptgoD, no -AXUNH)
+- v - verbose
+- W - whole-file copy - not just deltas.
+- H - preserve hard links...?
+- (R) - relative path names (not important)
+- r - recursive
+- l - links - include symlinks.
+- p - perms - copy permissions
+- t - times - preserve modification times
+- g - group - preserve group
+- o - owner - preserve owner (super-user-only)
+- D - --devices, --specials
+-- devices - preserve device files
+-- specials - preserve special files
+
+rsync -avWH
