@@ -391,13 +391,17 @@
 
         - from: https://stackoverflow.com/questions/533636/generating-random-files-in-windows
 
-- more options (most are long, complicated scripts I couldn't understand):
+- more options (including some long, complicated scripts I couldn't understand):
 
+    - Random.Next(): https://docs.microsoft.com/en-us/dotnet/api/system.random.next?view=net-5.0
     - good overview of many options: http://vcloud-lab.com/entries/powershell/microsoft-powershell-generate-random-anything-filename--temppath--guid--password- 
+    - performance:
+
+        - context of reproducing dd reading from /dev/random and writing to file: https://stackoverflow.com/questions/29501598/powershell-random-file-generator-too-slow
+        - compare powershell options for creating random data: https://communary.net/2015/04/16/get-random-vs-system-random/
+
     - https://stackoverflow.com/questions/533636/generating-random-files-in-windows
     - https://barreto.home.blog/2017/02/13/using-powershell-to-generate-a-large-test-csv-file-with-random-data/
     - https://www.reddit.com/r/PowerShell/comments/nfkevf/powershell_to_generate_a_large_test_csv_file_with/
     - using fsutil (just writes 0s to file): https://www.windows-commandline.com/how-to-create-large-dummy-file/
     - generate lots of files in a loop (powershell): https://bielaszka.com/how-to-generate-large-files-with-random-content-in-powershell/
-
-- you 
