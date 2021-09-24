@@ -326,6 +326,11 @@
         Write-Host "log line: ${test_output}"
         
 - Documentation: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-host?view=powershell-7.1
+- difference between write-output and write-host
+
+    - don't use `Write-Output` if you use `return` in a function.
+    - https://stackoverflow.com/questions/19754069/powershell-difference-between-write-host-and-write-output
+    - https://morgantechspace.com/2021/02/write-output-vs-write-host-in-powershell.html
 
 ## to file
 
