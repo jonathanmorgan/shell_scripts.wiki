@@ -194,6 +194,7 @@
 `Split-Path` - Parse strings that are paths to get elements of path (file name, containing folder path, etc.).
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/split-path?view=powershell-7.1
+- _Note: does not support `-LiteralPath` on some versions of Powershell 5.1_
 - Example - get file name from path string:
 
         $output_file_name = Split-Path -Path "${output_file_path}" -Leaf
