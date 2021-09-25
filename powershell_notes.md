@@ -248,6 +248,7 @@
 `New-Item` - Create new item (either file, folder, or other types like registry entry).
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item?view=powershell-7.1
+- _Note: does not support `-LiteralPath` flag, just `-Path`._
 - Example (file):
 
         New-Item -Path "${output_folder_path}" -Name "${output_file_name}" -ItemType "file"
