@@ -189,7 +189,7 @@
     - https://mikefrobbins.com/2014/03/28/powershell-output-the-result-of-a-command-and-assign-it-to-a-variable-in-one-line/
     - https://stackoverflow.com/questions/10072911/store-a-cmdlets-result-value-in-a-variable-in-powershell
 
-## path strings - Split_Path
+## path strings - `Split_Path`
 
 `Split-Path` - Parse strings that are paths to get elements of path (file name, containing folder path, etc.).
 
@@ -219,12 +219,12 @@
 
 - _Note: for *-Item calls, you should always use `-LiteralPath` when it is available if you aren't using wildcards, to prevent accidental multiple matches._
 
-## Get-Location
+## `Get-Location`
 
 - Get current working directory: `Get-Location`
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-location?view=powershell-7.1
 
-## Test-Path
+## `Test-Path`
 
 - `Test-Path` - check if file exists:
 
@@ -244,7 +244,7 @@
 
 - other options, including `Test-Path`: https://adamtheautomator.com/powershell-check-if-file-exists/
 
-## New-Item
+## `New-Item`
 
 `New-Item` - Create new item (either file, folder, or other types like registry entry).
 
@@ -258,7 +258,7 @@
 
         New-Item -Path "c:\" -Name "logfiles" -ItemType "directory"
 
-## Copy-Item
+## `Copy-Item`
 
 Copy file - `Copy-Item`
 
@@ -271,7 +271,7 @@ Copy file - `Copy-Item`
 
         Copy-Item -Recurse -LiteralPath "${folder_1_path}" -Destination "${folder_2_path}\${copied_folder_name}"
 
-## Move-Item
+## `Move-Item`
 
 Move file - `Move-Item`
 
@@ -280,7 +280,7 @@ Move file - `Move-Item`
 
         Move-Item -LiteralPath "${xcopy_test_file_path}" -Destination "${xcopy_test_folder_path}"
 
-## Remove-Item
+## `Remove-Item`
 
 `Remove-Item` lets you delete files and folders (and other items).
 
