@@ -572,4 +572,34 @@ rsync -avWH
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash
     - Example: `Get-FileHash <file_path> -Algorithm MD5`
     - WHERE:
+
         - `-Algorithm` algorithms: “SHA256”, “MD5”, etc.
+
+    - RETURNS: an object where "Hash" inside contains the actual hash value.
+    - Notes:
+
+        - looks like no way to check a file against its previously generated hash (like in sha256sum).
+        - commandlet to check if you have the hash value and algorithm: https://www.christopherkeim.com/post/verify-file-hash-with-powershell
+
+# Zip files
+
+One uses `Compress-Archive` and `Expand-Archive` to create and unpack zip files in Powershell.
+
+Tutorials:
+
+- https://www.howtogeek.com/670314/how-to-zip-and-unzip-files-using-powershell/
+- https://adamtheautomator.com/powershell-unzip/
+
+## `Compress-Archive`
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/compress-archive?view=powershell-7.1
+- Example compressing a directory including the root directory:
+
+        Compress-Archive -LiteralPath C:\Reference -DestinationPath C:\Archives\Draft.zip
+
+## `Expand-Archive`
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/expand-archive?view=powershell-7.1
+- Example uncompressing directory archive:
+
+        Expand-Archive -LiteralPath 'C:\Archives\Draft.Zip' -DestinationPath C:\Reference
