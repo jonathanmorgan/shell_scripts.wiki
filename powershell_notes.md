@@ -555,3 +555,21 @@ xcopy a: b: /s /e /h /i /y (/z /b /x)
 -- specials - preserve special files
 
 rsync -avWH
+
+# Verifying file hashes
+
+- Checking hash values for files in Powershell:
+- `CertUtil`
+
+    - CertUtil -hashfile <file_path> <hash_algorithm>
+    - WHERE:
+
+        - <file_path> = path to file you want to hash.
+        - <hash_algorithm> = hash algorithm (“sha256”, “md5”, etc.)
+
+## `Get-FileHash`
+
+    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash
+    - Example: `Get-FileHash <file_path> -Algorithm MD5`
+    - WHERE:
+        - `-Algorithm` algorithms: “SHA256”, “MD5”, etc.
