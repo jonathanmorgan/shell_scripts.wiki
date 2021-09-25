@@ -189,6 +189,19 @@
     - https://mikefrobbins.com/2014/03/28/powershell-output-the-result-of-a-command-and-assign-it-to-a-variable-in-one-line/
     - https://stackoverflow.com/questions/10072911/store-a-cmdlets-result-value-in-a-variable-in-powershell
 
+## path strings - Split_Path
+
+`Split-Path` - Parse strings that are paths to get elements of path (file name, containing folder path, etc.).
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/split-path?view=powershell-7.1
+- Example - get file name from path string:
+
+        $output_file_name = Split-Path -Path "${output_file_path}" -Leaf
+
+- Example - get containing folder path from path string:
+
+        $output_folder_path = Split-Path -Path "${output_file_path}"
+
 # Arrays
 
 - about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
@@ -202,6 +215,8 @@
     - https://superuser.com/questions/502374/equivalent-of-linux-touch-to-create-an-empty-file-with-powershell
     - https://superuser.com/questions/10426/windows-equivalent-of-the-linux-command-touch
     - https://www.shellhacks.com/windows-touch-command-equivalent/
+
+- _Note: for *-Item calls, you should always use `-LiteralPath` when it is available if you aren't using wildcards, to prevent accidental multiple matches._
 
 ## Get-Location
 
@@ -228,13 +243,54 @@
 
 - other options, including `Test-Path`: https://adamtheautomator.com/powershell-check-if-file-exists/
 
+## New-Item
+
+`New-Item` - Create new item (either file, folder, or other types like registry entry).
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item?view=powershell-7.1
+- Example (file):
+
+        New-Item -Path "${output_folder_path}" -Name "${output_file_name}" -ItemType "file"
+
+- Example (directory):
+
+        New-Item -Path "c:\" -Name "logfiles" -ItemType "directory"
+
 ## Copy-Item
 
-- Copy file - `Copy-Item`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/copy-item?view=powershell-7.1
+Copy file - `Copy-Item`
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/copy-item?view=powershell-7.1
+- Example (`-LiteralPath` = no substitutions, if wildcards, use `-Path`):
+
+        Copy-Item -LiteralPath "${folder_1_path}\${text_file_name}" -Destination "${folder_2_path}"
+
+- Example - recursive directory copy (`-LiteralPath` = no substitutions, if wildcards, use `-Path`):
+
+        Copy-Item -Recurse -LiteralPath "${folder_1_path}" -Destination "${folder_2_path}\${copied_folder_name}"
 
 ## Move-Item
 
-- Move file - `Move-Item`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/move-item?view=powershell-7.1
+Move file - `Move-Item`
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/move-item?view=powershell-7.1
+- Example (`-LiteralPath` = no substitutions, if wildcards, use `-Path`):
+
+        Move-Item -LiteralPath "${xcopy_test_file_path}" -Destination "${xcopy_test_folder_path}"
+
+## Remove-Item
+
+`Remove-Item` lets you delete files and folders (and other items).
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/remove-item?view=powershell-7.1
+- Example (works for files and folders):
+
+        Remove-item "${cleanup_folder_path}" -Recurse -Force
+
+- Notes:
+
+    - https://www.thewindowsclub.com/delete-files-and-folders-using-powershell
+    - Other options: https://devblogs.microsoft.com/scripting/the-best-way-to-use-powershell-to-delete-folders/
 
 # Running commands stored in variables
 
@@ -447,6 +503,12 @@
     - https://www.reddit.com/r/PowerShell/comments/nfkevf/powershell_to_generate_a_large_test_csv_file_with/
     - using fsutil (just writes 0s to file): https://www.windows-commandline.com/how-to-create-large-dummy-file/
     - generate lots of files in a loop (powershell): https://bielaszka.com/how-to-generate-large-files-with-random-content-in-powershell/
+
+# Archive files (zip)
+
+- `Compress-Archive` - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/compress-archive?view=powershell-7.1
+
+Notes:
 
 # xcopy (and rsync)
 
