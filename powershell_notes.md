@@ -535,7 +535,17 @@ Arguments:
 - /b = copies symbolic link instead of files
 - /i = create destination if it does not exist.
 
-xcopy a: b: /s /e /h /i /y (/z /b /x)
+Standard `xcopy` command most similar to `rsync -avWH`:
+
+    xcopy a: b: /s /e /h /i /y /b /z  # network "restartable" mode.
+    xcopy a: b: /s /e /h /i /y /b /x  # NOT network "restartable" mode, instead maintain window security information.
+
+
+Notes:
+
+- for "standard command", had to remove syncing windows equivalent of permissions (/x) because it can't copy security while in restartable mode (/z). Error:
+
+    - The /Z and /O (or /X) options conflict: cannot copy security in restartable mode.
 
 ## rsync
 
