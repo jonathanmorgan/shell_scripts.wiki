@@ -26,6 +26,16 @@
     - official M$ doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.1
     - https://ss64.com/ps/syntax-operators.html
 
+- back-tick escape character
+
+    - in powershell, the back-tick ( "`" ) is equivalent to the unix back-slash:
+
+        - it is used to escape characters in strings
+        - you put it at the end of a line to make a command continue on the next.
+
+            - https://shellgeek.com/powershell-multiline-command/
+            - https://stackoverflow.com/questions/2608144/how-to-split-long-commands-over-multiple-lines-in-powershell
+
 - Naming conventions:
 
     - https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/capitalization-conventions
