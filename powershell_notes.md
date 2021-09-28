@@ -512,60 +512,6 @@ Move file - `Move-Item`
 
 Notes:
 
-# xcopy (and rsync)
-
-## xcopy
-
-Documentation:
-
-- https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/xcopy
-- https://adamtheautomator.com/xcopy/
-
-Arguments:
-
-- /s = subdirectories
-- /e = include empty folders
-- /k = preserve read-only
-- /r = copies read-only files
-- /h = copies hidden and system files.
-- /o = copies file ownership and DACL
-- /x = copies file audit and SACL, also implies /o
-- /y = suppresses prompting
-- /z = copies over a network in restartable mode
-- /b = copies symbolic link instead of files
-- /i = create destination if it does not exist.
-
-Standard `xcopy` command most similar to `rsync -avWH`:
-
-    xcopy a: b: /s /e /h /i /y /b /z  # network "restartable" mode.
-    xcopy a: b: /s /e /h /i /y /b /x  # NOT network "restartable" mode, instead maintain window security information.
-
-
-Notes:
-
-- for "standard command", had to remove syncing windows equivalent of permissions (/x) because it can't copy security while in restartable mode (/z). Error:
-
-    - The /Z and /O (or /X) options conflict: cannot copy security in restartable mode.
-
-## rsync
-
-- a - archive (-rlptgoD, no -AXUNH)
-- v - verbose
-- W - whole-file copy - not just deltas.
-- H - preserve hard links...?
-- (R) - relative path names (not important)
-- r - recursive
-- l - links - include symlinks.
-- p - perms - copy permissions
-- t - times - preserve modification times
-- g - group - preserve group
-- o - owner - preserve owner (super-user-only)
-- D - --devices, --specials
--- devices - preserve device files
--- specials - preserve special files
-
-rsync -avWH
-
 # Verifying file hashes
 
 - Checking hash values for files in Powershell:
@@ -613,3 +559,118 @@ Tutorials:
 - Example uncompressing directory archive:
 
         Expand-Archive -LiteralPath 'C:\Archives\Draft.Zip' -DestinationPath C:\Reference
+
+# Processes
+
+## `Start-Process`
+
+- `Start-Process` doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process?view=powershell-7.1
+- Use `Start-Process` to start separate processes in a powershell script:
+
+        Start-Process SAS -ArgumentList "-sysin ""C:\Temp\myProgram.sas""" -Wait
+
+    - WHERE:
+
+        - `-Wait` - tells Start-Process to block until process completes.
+        - `-ArgumentList` - lets you pass arguments directly to the process.
+
+- more info: https://adamtheautomator.com/start-process/
+
+    - includes link to `Invoke-Process` custom commandlet...
+
+## `Start-Sleep`
+
+`Start-Sleep` lets you pause execcution of a powershell script for any number of minues and milliseconds, summed if both are present.
+
+- Notes:
+
+    - `Start-Sleep` doc - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/start-sleep?view=powershell-7.1
+    - `Start-Sleep` usage, and other options: https://adamtheautomator.com/powershell-pause/
+
+- Examples:
+
+        # sleep for 5 seconds.
+        Start-Sleep -Seconds 5
+
+# Specific programs
+
+## R
+
+Running an R program in a powershell script:
+
+- First, know where your R install is (example: C:\Program Files\R\R-4.1.1) You'll need to be able to find the \bin\x64\ folder inside to use Rscript.exe to run scripts in powershell.
+- potentially enable my unsigned powershell script to run: `set-executionpolicy unrestricted`
+- to run R script in shell: <path_to_bin_folder>\Rscript.exe <path_to_script> 
+
+## SAS
+
+Running a SAS program inside a powershell script:
+
+- many options: https://stackoverflow.com/questions/57729365/how-to-execute-a-sas-program-using-powershell
+- Use `Start-Process` to run a SAS program in batch mode:
+
+        Start-Process SAS -ArgumentList "-sysin ""C:\Temp\myProgram.sas""" -Wait
+
+    - WHERE:
+
+        - `-Wait` - tells Start-Process to block until process completes.
+        - `-ArgumentList` - lets you pass arguments directly to the process.
+
+    - `Start-Process` doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process?view=powershell-7.1
+    - more info: https://adamtheautomator.com/start-process/
+
+        - includes link to `Invoke-Process` custom commandlet...
+
+## xcopy (and rsync)
+
+### xcopy
+
+Documentation:
+
+- https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/xcopy
+- https://adamtheautomator.com/xcopy/
+
+Arguments:
+
+- /s = subdirectories
+- /e = include empty folders
+- /k = preserve read-only
+- /r = copies read-only files
+- /h = copies hidden and system files.
+- /o = copies file ownership and DACL
+- /x = copies file audit and SACL, also implies /o
+- /y = suppresses prompting
+- /z = copies over a network in restartable mode
+- /b = copies symbolic link instead of files
+- /i = create destination if it does not exist.
+
+Standard `xcopy` command most similar to `rsync -avWH`:
+
+    xcopy a: b: /s /e /h /i /y /b /z  # network "restartable" mode.
+    xcopy a: b: /s /e /h /i /y /b /x  # NOT network "restartable" mode, instead maintain window security information.
+
+
+Notes:
+
+- for "standard command", had to remove syncing windows equivalent of permissions (/x) because it can't copy security while in restartable mode (/z). Error:
+
+    - The /Z and /O (or /X) options conflict: cannot copy security in restartable mode.
+
+### rsync
+
+- a - archive (-rlptgoD, no -AXUNH)
+- v - verbose
+- W - whole-file copy - not just deltas.
+- H - preserve hard links...?
+- (R) - relative path names (not important)
+- r - recursive
+- l - links - include symlinks.
+- p - perms - copy permissions
+- t - times - preserve modification times
+- g - group - preserve group
+- o - owner - preserve owner (super-user-only)
+- D - --devices, --specials
+-- devices - preserve device files
+-- specials - preserve special files
+
+rsync -avWH
