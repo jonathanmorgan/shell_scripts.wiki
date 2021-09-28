@@ -239,6 +239,18 @@
 
 - _Note: for *-Item calls, you should always use `-LiteralPath` when it is available if you aren't using wildcards, to prevent accidental multiple matches._
 
+## `Get-Content`
+
+- Get data from inside a file or object.: `Get-Content`
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-content?view=powershell-7.1
+- get last line (like linux `tail`!):
+
+        Get-Content "${text_file_path}" -Tail 1
+
+- more info:
+
+    - https://stackoverflow.com/questions/4426442/unix-tail-equivalent-command-in-windows-powershell
+
 ## `Get-Location`
 
 - Get current working directory: `Get-Location`
