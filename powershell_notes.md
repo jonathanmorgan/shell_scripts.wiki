@@ -11,6 +11,16 @@
     - PowerShell ISE is old, no longer updated (https://www.varonis.com/blog/windows-powershell-tutorials/)
 
 - running powershell scripts: https://adamtheautomator.com/run-powershell-script/
+
+    - troubleshooting:
+
+        - if you open a powershell into a network share folder by holding the left shift key and right-clicking to get context menu, then choose "Open PowerShell window here", if your script relies on file paths, this could break your script. If you see the current folder as something like:
+
+                Microsoft.PowerShell.Core\FileSystem::\\<share_name>\<path>
+
+            - This path won't work for some file path based command-lets, and you'll get message(s) about "unsupported protocol".
+            - To resolve this, open the share using it's drive letter, then navigate to that same folder, and all should work.
+
 - operators:
 
     - official M$ doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.1
