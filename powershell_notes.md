@@ -716,6 +716,23 @@ Notes:
 
 rsync -avWH
 
+# modules - function libraries
+
+Modules are files of powershell functions. They can also contain module variables, to help with processing.
+
+Notes:
+
+- modules overview: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_modules?view=powershell-7.1
+- good resource on module variables: https://powershell.anovelidea.org/powershell/how-i-implement-module-variables/
+- more detailed overview: https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/10-script-modules?view=powershell-7.1
+- example module: https://dennisspan.com/powershell-function-library/
+- old, includes module manifests: https://mikefrobbins.com/2013/07/04/how-to-create-powershell-script-modules-and-module-manifests/
+
+## Import-Module
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/import-module?view=powershell-7.1
+- Example: TK tomorrow
+
 # troubleshooting
 
 ## unknown protocol - path starts with `Microsoft.PowerShell.Core\FileSystem::\\`
