@@ -219,6 +219,10 @@
 
     - Example: `$my_array = @()`
 
+- append item to array: `$my_array += $new_item`
+
+    - note, this actually makes an entirely new copy of the array with the additional item on the end. Be advised.
+
 - about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
 - arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
 - more info: https://www.varonis.com/blog/powershell-array/
