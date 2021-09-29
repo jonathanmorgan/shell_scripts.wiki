@@ -215,6 +215,10 @@
 
 # Arrays
 
+- create empty array: `@()`
+
+    - Example: `$my_array = @()`
+
 - about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
 - arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
 - more info: https://www.varonis.com/blog/powershell-array/
@@ -358,6 +362,21 @@ Move file - `Move-Item`
 
     - https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-if?view=powershell-7.1
     - https://adamtheautomator.com/powershell-if-else/
+
+- Example:
+
+        if ( $hooha -eq $true )
+        {
+            # do something
+        }
+        elseif ( $hooha -eq $false )
+        {
+            # do nothing
+        }
+        else
+        {
+            # unexpected...
+        }
 
 ## for-each
 
