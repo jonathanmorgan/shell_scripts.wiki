@@ -249,6 +249,29 @@
 
     - https://stackoverflow.com/questions/4426442/unix-tail-equivalent-command-in-windows-powershell
 
+## `Get-Item`
+
+- Retrieve item at a path. This could be a folder or file, or could be all items in a folder (add "`\*`" at the end).
+- Returns objects for item that contain "Mode", "LastWriteTime", "Length", and "Name" by default.
+- Examples:
+
+    - get folder C:\Temp: `Get-Item C:\Temp`
+    - get all items inside folder C:\Temp: `Get-Item C:\Temp\*`
+
+- More info:
+
+    - `Get-Item` doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-item?view=powershell-7.1
+    - more options: https://devblogs.microsoft.com/scripting/list-files-in-folders-and-subfolders-with-powershell/
+
+## `Get-ChildItem` - cleaner way to get items within folder.
+
+- Retrieve all items within a particular item. Useful for retrieving contents of a directory, for example.
+- Examples:
+
+    - get items in folder C:\Temp: `Get-ChildItem -Path C:\Temp`
+
+- Doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-7.1
+
 ## `Get-Location`
 
 - Get current working directory: `Get-Location`
