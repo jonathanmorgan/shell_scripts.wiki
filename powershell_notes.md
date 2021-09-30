@@ -291,7 +291,11 @@
 
             $does_file_exist = Test-Path -LiteralPath "${my_text_file_path}" -PathType Leaf
 
-    - `Test-Path` example for folder, no wildcards (`-LiteralPath`, if wildcards, use `-Path`):
+    - `Test-Path` example for directory, no wildcards (`-LiteralPath`, if wildcards, use `-Path`):
+
+            $does_file_exist = Test-Path -LiteralPath "${my_folder_path}" -PathType Container
+
+    - `Test-Path` example for either file or folder, no wildcards (`-LiteralPath`, if wildcards, use `-Path`):
 
             $does_folder_exist = Test-Path -LiteralPath "${my_folder_path}"
 
