@@ -293,6 +293,7 @@ Allows you to change current working directory in side a script, similar to CD c
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-location?view=powershell-7.1
 - Example: Set-Location ?
+- Managing current locations; https://docs.microsoft.com/en-us/powershell/scripting/samples/managing-current-location?view=powershell-7.1
 
 ## `Test-Path`
 
