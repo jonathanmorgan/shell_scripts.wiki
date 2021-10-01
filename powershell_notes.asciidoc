@@ -12,8 +12,9 @@
 - use VS Code with "PowerShell" extension.
 - PowerShell ISE is old, no longer updated (https://www.varonis.com/blog/windows-powershell-tutorials/)
 
-## running powershell scripts: https://adamtheautomator.com/run-powershell-script/
+## running powershell scripts
 
+- https://adamtheautomator.com/run-powershell-script/
 - find folder location of currently running script: `$my_directory = $PSScriptRoot`
 - more options:
 
@@ -247,7 +248,7 @@
 
 - _Note: for *-Item calls, you should always use `-LiteralPath` when it is available if you aren't using wildcards, to prevent accidental multiple matches._
 
-## `Get-Content`
+## `Get-Content` - look into files
 
 - Get data from inside a file or object.: `Get-Content`
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-content?view=powershell-7.1
@@ -259,7 +260,7 @@
 
     - https://stackoverflow.com/questions/4426442/unix-tail-equivalent-command-in-windows-powershell
 
-## `Get-Item`
+## `Get-Item` - retrieve item(s) at a path
 
 - Retrieve item at a path. This could be a folder or file, or could be all items in a folder (add "`\*`" at the end).
 - Returns objects for item that contain "Mode", "LastWriteTime", "Length", and "Name" by default.
@@ -282,12 +283,12 @@
 
 - Doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-7.1
 
-## `Get-Location`
+## `Get-Location` - get current working directiory
 
 - Get current working directory: `Get-Location`
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-location?view=powershell-7.1
 
-## `Set-Location`
+## `Set-Location` - change working directory
 
 Allows you to change current working directory in side a script, similar to CD command.
 
@@ -295,7 +296,7 @@ Allows you to change current working directory in side a script, similar to CD c
 - Example: Set-Location ?
 - Managing current locations; https://docs.microsoft.com/en-us/powershell/scripting/samples/managing-current-location?view=powershell-7.1
 
-## `Test-Path`
+## `Test-Path` - check if file or directory exists
 
 - `Test-Path` - check if file exists:
 
@@ -319,7 +320,7 @@ Allows you to change current working directory in side a script, similar to CD c
 
 - other options, including `Test-Path`: https://adamtheautomator.com/powershell-check-if-file-exists/
 
-## `New-Item`
+## `New-Item` - create file/folder/other item
 
 `New-Item` - Create new item (either file, folder, or other types like registry entry).
 
