@@ -1,38 +1,46 @@
 # Basics
 
-- tutorials:
+- check powershell version: https://adamtheautomator.com/powershell-version/
 
-    - https://www.varonis.com/blog/windows-powershell-tutorials/
-    - https://www.powershelladmin.com/wiki/Main_Page
+## tutorials
 
-- development:
+- https://www.varonis.com/blog/windows-powershell-tutorials/
+- https://www.powershelladmin.com/wiki/Main_Page
 
-    - use VS Code with "PowerShell" extension.
-    - PowerShell ISE is old, no longer updated (https://www.varonis.com/blog/windows-powershell-tutorials/)
+## development
 
-- running powershell scripts: https://adamtheautomator.com/run-powershell-script/
-- operators:
+- use VS Code with "PowerShell" extension.
+- PowerShell ISE is old, no longer updated (https://www.varonis.com/blog/windows-powershell-tutorials/)
+
+## running powershell scripts: https://adamtheautomator.com/run-powershell-script/
+
+- find folder location of currently running script: `$my_directory = $PSScriptRoot`
+- more options:
+
+    - https://stackoverflow.com/questions/40475853/how-to-find-location-path-of-current-script-in-powershell
+    - https://stackoverflow.com/questions/5466329/whats-the-best-way-to-determine-the-location-of-the-current-powershell-script
+    - https://www.tutorialspoint.com/how-to-get-the-path-of-the-currently-executing-script-in-powershell
+
+## Operators
 
     - official M$ doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.1
     - https://ss64.com/ps/syntax-operators.html
 
-- back-tick escape character
+## back-tick escape character
 
-    - in powershell, the back-tick ( "`" ) is equivalent to the unix back-slash:
+- in powershell, the back-tick ( "`" ) is equivalent to the unix back-slash:
 
-        - it is used to escape characters in strings
-        - you put it at the end of a line to make a command continue on the next.
+    - it is used to escape characters in strings
+    - you put it at the end of a line to make a command continue on the next.
 
-            - https://shellgeek.com/powershell-multiline-command/
-            - https://stackoverflow.com/questions/2608144/how-to-split-long-commands-over-multiple-lines-in-powershell
+        - https://shellgeek.com/powershell-multiline-command/
+        - https://stackoverflow.com/questions/2608144/how-to-split-long-commands-over-multiple-lines-in-powershell
 
-- Naming conventions:
+## Naming conventions
 
-    - https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/capitalization-conventions
-    - https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/code-layout-and-formatting
-    - https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/naming-conventions
-
-- check powershell version: https://adamtheautomator.com/powershell-version/
+- https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/capitalization-conventions
+- https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/code-layout-and-formatting
+- https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/naming-conventions
 
 # Script Parameters
 
