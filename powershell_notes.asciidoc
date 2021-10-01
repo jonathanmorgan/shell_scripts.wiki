@@ -231,6 +231,8 @@
 
     - note, this actually makes an entirely new copy of the array with the additional item on the end. Be advised.
 
+- count items in an array --> use ".count".
+
 - about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
 - arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
 - more info: https://www.varonis.com/blog/powershell-array/
@@ -284,6 +286,13 @@
 
 - Get current working directory: `Get-Location`
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-location?view=powershell-7.1
+
+## `Set-Location`
+
+Allows you to change current working directory in side a script, similar to CD command.
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-location?view=powershell-7.1
+- Example: Set-Location ?
 
 ## `Test-Path`
 
@@ -786,4 +795,3 @@ Notes:
 
 
     - To resolve this, open the share using it's drive letter, then navigate to that same folder, and all should work.
-
