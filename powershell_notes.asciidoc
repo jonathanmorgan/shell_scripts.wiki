@@ -363,7 +363,11 @@ Move file - `Move-Item`
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/remove-item?view=powershell-7.1
 - Example (works for files and folders):
 
-        Remove-item "${cleanup_folder_path}" -Recurse -Force
+        Remove-Item "${cleanup_folder_path}" -Recurse -Force
+
+- Example - remove everything inside a folder:
+
+        Remove-Item "${cleanup_folder_path}\*" -Recurse -Force
 
 - Notes:
 
