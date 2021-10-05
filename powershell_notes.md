@@ -174,11 +174,20 @@
  
 ## Find and replace
    
+- find 
+
+    - `String.StartsWith()`, `String.contains()`
+
+        - String.StartsWith Method (System) Microsoft Docs: 
+
+            -https://docs.microsoft.com/en-us/dotnet/api/system.string.substring?view=net-5.0
+
 - find and replace:
 
     - "-replace" flag is in here: https://social.technet.microsoft.com/Forums/office/en-US/f991c06a-c18d-48f8-a369-27735a66db05/how-to-remove-newline-carriage-returns-when-outputting-active-directory-username-properties
     - another good link with options: https://devblogs.microsoft.com/scripting/powertip-finding-letters-in-strings-with-powershell/
-    - `String.StartsWith()`, `String.contains()`.
+        
+ 
     - example:
     
             function clean_string( $work_string_in )
