@@ -160,6 +160,8 @@
 
 # Strings
 
+## special characters
+
 - special characters: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_special_characters?view=powershell-7.1
 - quoting rules: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules?view=powershell-7.1
 
@@ -169,11 +171,14 @@
 
     - https://devblogs.microsoft.com/scripting/remove-unwanted-quotation-marks-from-csv-files-by-using-powershell/
     - https://stackoverflow.com/questions/14816571/powershell-remove-or-replace-quote-marks-from-variable
-    
+ 
+## Find and replace
+   
 - find and replace:
 
     - "-replace" flag is in here: https://social.technet.microsoft.com/Forums/office/en-US/f991c06a-c18d-48f8-a369-27735a66db05/how-to-remove-newline-carriage-returns-when-outputting-active-directory-username-properties
     - another good link with options: https://devblogs.microsoft.com/scripting/powertip-finding-letters-in-strings-with-powershell/
+    - `String.StartsWith()`, `String.contains()`.
     - example:
     
             function clean_string( $work_string_in )
@@ -191,6 +196,8 @@
             }
             #-- END function clean_string() --#
 
+## delimited strings
+
 - parsing strings with delimiters:
 
     - https://www.mssqltips.com/sqlservertip/5427/parsing-strings-from-delimiters-in-powershell/
@@ -203,6 +210,8 @@
     
     - https://devblogs.microsoft.com/powershell/parsing-text-with-powershell-1-3/
     
+## command output
+
 - storing result of commands in variables:
 
     - https://mikefrobbins.com/2014/03/28/powershell-output-the-result-of-a-command-and-assign-it-to-a-variable-in-one-line/
