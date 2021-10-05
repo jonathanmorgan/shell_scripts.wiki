@@ -180,7 +180,8 @@
 
         - String.StartsWith Method (System) Microsoft Docs: 
 
-            -https://docs.microsoft.com/en-us/dotnet/api/system.string.substring?view=net-5.0
+            - https://docs.microsoft.com/en-us/dotnet/api/system.string.substring?view=net-5.0
+            - https://docs.microsoft.com/en-us/dotnet/api/system.string.contains?view=net-5.0
 
 - find and replace:
 
