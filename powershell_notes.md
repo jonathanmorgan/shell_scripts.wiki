@@ -253,9 +253,19 @@
 
 - count items in an array --> use ".count".
 
-- about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
-- arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
-- more info: https://www.varonis.com/blog/powershell-array/
+- loop over items in an array:
+
+        $a = 0..9
+        foreach ($element in $a)
+        {
+            $element
+        }
+
+- Notes:
+
+    - about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
+    - arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
+    - more info: https://www.varonis.com/blog/powershell-array/
 
 # Directories and Files
 
