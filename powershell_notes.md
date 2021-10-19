@@ -316,6 +316,7 @@
 ## convert boolean string to Boolean
 
 - https://stackoverflow.com/questions/27484682/safely-converting-string-to-bool-in-powershell
+- `[System.Convert]::ToBoolean($a)`
 
 # Arrays
 
