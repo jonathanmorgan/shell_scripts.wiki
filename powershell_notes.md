@@ -497,6 +497,10 @@ Move file - `Move-Item`
     - https://theitbros.com/powershell-function-return/
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-7.1
 
+# Classes
+
+- You can make classes in Powershell!: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_classes?view=powershell-7.1
+
 # User information
 
 - SID is unique ID for user.
