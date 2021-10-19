@@ -43,7 +43,9 @@
 - https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/code-layout-and-formatting
 - https://poshcode.gitbook.io/powershell-practice-and-style/style-guide/naming-conventions
 
-# Script Parameters
+# Parameters
+
+## Script
 
 - basics: https://jmmv.dev/2020/10/powershell-cmdlet-params.html
 - parameters must be first in script.
@@ -79,6 +81,13 @@
         }
 
         Write-Host "params: debug_flag = ${debug_flag}; cleanup_flag = ${cleanup_flag}; output_file_path = ${output_file_path}"
+
+## Functions
+
+- Notes:
+
+    - parameters declared in the function declaration (not inside the function): https://www.red-gate.com/simple-talk/sysadmin/powershell/how-to-use-parameters-in-powershell/
+    - Advanced function parameters (includes details on inside function `param`): https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters?view=powershell-7.1
 
 # Variables
 
@@ -271,7 +280,6 @@
     - note, this actually makes an entirely new copy of the array with the additional item on the end. Be advised.
 
 - count items in an array --> use ".count".
-
 - loop over items in an array:
 
         $a = 0..9
@@ -285,6 +293,28 @@
     - about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
     - arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
     - more info: https://www.varonis.com/blog/powershell-array/
+
+# Hash Tables
+
+- create empty hash table: `@{}`
+
+    - Example: `$my_hash_table = @{}`
+
+- add item to hash table: `$my_hash_table[ "key_name" ] = $value`
+- count items in a hash table --> use ".count".
+- loop over items in a hash table:
+
+        $key_list = $my_hash_table.keys
+        foreach ($key_name in $key_list )
+        {
+            $current_value = $my_hash_table[ "key_name" ]
+            Write-Host "- ${key_name} --> ${current_value}"
+        }
+
+- Notes:
+
+    - about hash tables: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_hash_tables?view=powershell-7.1
+    - everything you need to know about hash tables: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-hashtable?view=powershell-7.1
 
 # Directories and Files
 
