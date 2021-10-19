@@ -728,7 +728,7 @@ Tutorials:
 
     - note: it is converting to a strange type of object that isn't super-easy or intuitive to work with.
 
-- Notes on dealing with the PSObject instance(s) that come back from `ConvertFrom-Json`:
+- Good detailed notes on dealing with the PSObject instance(s) that come back from `ConvertFrom-Json`:
 
     - https://stackoverflow.com/questions/22002748/hashtables-from-convertfrom-json-have-different-type-from-powershells-built-in-h
     - includes code to convert from PSObject to Hash Table:
@@ -769,6 +769,10 @@ Tutorials:
                     }
                 }
             }
+
+- More notes:
+
+    - folks discussing the problem of PSObjects and hash tables that led to the good link above: https://social.technet.microsoft.com/Forums/windows/en-US/7413fa8b-cd3e-4150-9192-3b5863f88bd4/how-to-output-entire-content-of-json-nested-hash-table-in-poweshell
 
 # Processes
 
