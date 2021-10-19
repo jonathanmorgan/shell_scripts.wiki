@@ -223,6 +223,8 @@
 
 # Strings
 
+- join string array into string: https://morgantechspace.com/2021/01/how-to-join-string-array-into-one-string-in-powershell.html
+
 ## special characters
 
 - special characters: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_special_characters?view=powershell-7.1
@@ -340,6 +342,7 @@
             $element
         }
 
+- join string array into string: https://morgantechspace.com/2021/01/how-to-join-string-array-into-one-string-in-powershell.html
 - Notes:
 
     - about arrays: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_arrays?view=powershell-7.1
@@ -859,6 +862,9 @@ Tutorials:
     - multiple keys of same name result in list of the values: https://stackoverflow.com/questions/53564363/powershell-json-duplicate-keys-condense-values-to-single-array
 
 # Processes
+
+- Process object: https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process?view=net-5.0
+- Get ID of a process you've started: https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process.id?view=net-5.0#System_Diagnostics_Process_Id
 
 ## `Start-Process`
 
