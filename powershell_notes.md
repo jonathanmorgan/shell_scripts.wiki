@@ -100,6 +100,16 @@
                 $ok_to_process = $true
             }
 
+- variable types:
+
+    - call the `GetType()` method on a variable to get the type of its contents.
+    - Example:
+
+            $date = Get-Date
+            $date.GetType()
+
+    - https://devblogs.microsoft.com/scripting/powertip-find-the-type-of-an-object/
+
 - Variable Contexts/Scopes:
 
     - Global
