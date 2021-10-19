@@ -181,6 +181,10 @@
 
     - https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-null?view=powershell-7.1
 
+- Get-Member - retrieve members of a given object (methods, variables, etc.): https://adamtheautomator.com/powershell-convert-string-to-int/
+
+        $date | Get-Member
+
 # Numbers
 
 - check if variable is numeric type: https://stackoverflow.com/questions/10928030/in-powershell-how-can-i-test-if-a-variable-holds-a-numeric-value
