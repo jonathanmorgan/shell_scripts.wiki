@@ -882,6 +882,12 @@ Tutorials:
 
     - includes link to `Invoke-Process` custom commandlet...
 
+- How to run a powershell script in a separate process:
+
+    - https://stackoverflow.com/questions/47722158/run-a-separate-powershell-script-asynchronously-while-continuing-the-current-scr
+    - `Start-Process PowerShell -Argument "C:\MyScript.ps1"`
+    - for complex argument sets, make a list of the script path plus each token in the command (everything separated by spaces) and pass that as -Argument.
+
 ## `Start-Sleep`
 
 `Start-Sleep` lets you pause execcution of a powershell script for any number of minues and milliseconds, summed if both are present.
