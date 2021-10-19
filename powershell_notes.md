@@ -888,6 +888,8 @@ Tutorials:
     - `Start-Process PowerShell -Argument "C:\MyScript.ps1"`
     - for complex argument sets, make a list of the script path plus each token in the command (everything separated by spaces) and pass that as `-ArgumentList` (which could be a string that will get split on spaces, or could be an Array of the space-separated tokens).
 
+- calling processes on remote machines: https://social.technet.microsoft.com/Forums/Azure/en-US/7e5d19ba-e22c-43d9-883d-0286ab6cdef5/executing-powershell-script-with-parameters-remotely
+
 ## `Start-Sleep`
 
 `Start-Sleep` lets you pause execcution of a powershell script for any number of minues and milliseconds, summed if both are present.
