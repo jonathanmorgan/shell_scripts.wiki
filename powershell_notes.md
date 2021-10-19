@@ -45,7 +45,12 @@
 
 # Parameters
 
-- good and detailed overview of `param()` structure: https://www.improvescripting.com/how-to-create-parameters-in-powershell/
+- summary of different parameter options: https://theitbros.com/powershell-function-parameters/
+- param() structure
+
+    - basic overview: https://www.educba.com/powershell-function-parameters/
+    - good and detailed overview of `param()` structure: https://www.improvescripting.com/how-to-create-parameters-in-powershell/
+
 - Check if switch parameter is present: https://stackoverflow.com/questions/56809557/how-to-check-if-a-powershell-switch-parameter-is-absent-or-false
 
     - call `.IsPresent()` on the parameter variable.
@@ -130,6 +135,7 @@
 
     - https://devblogs.microsoft.com/scripting/powertip-find-the-type-of-an-object/
 
+- converting between types (not just int and string): https://adamtheautomator.com/powershell-convert-string-to-int/
 - Variable Contexts/Scopes:
 
     - Global
@@ -192,6 +198,11 @@
             
                 return $is_numeric_out
             } #-- END function isNumeric() --#
+
+- convert string to int::
+
+    - https://stackoverflow.com/questions/33707193/how-to-convert-string-to-integer-in-powershell
+    - https://adamtheautomator.com/powershell-convert-string-to-int/
 
 # Dates
 
