@@ -216,9 +216,9 @@
             }
             #-- END function clean_string() --#
 
-## delimited strings
+## delimited strings - split
 
-- parsing strings with delimiters:
+- parsing strings with delimiters - Split() method:
 
     - https://www.mssqltips.com/sqlservertip/5427/parsing-strings-from-delimiters-in-powershell/
     
@@ -229,6 +229,15 @@
         - also include "Replace()" examples.
     
     - https://devblogs.microsoft.com/powershell/parsing-text-with-powershell-1-3/
+
+- `split` parameter/command
+
+    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_split?view=powershell-7.1
+    - syntax is wonkier than just using the `Split()` method above.
+    - Examples:
+
+        - split on white space: `-split "red yellow blue green"`
+        - split on a different character: `"Lastname:FirstName:Address" -split ":"`
     
 ## command output
 
