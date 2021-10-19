@@ -45,11 +45,21 @@
 
 # Parameters
 
+- Check if switch parameter is present: https://stackoverflow.com/questions/56809557/how-to-check-if-a-powershell-switch-parameter-is-absent-or-false
+
+    - call `.IsPresent()` on the parameter variable.
+    - Example:
+
+            if ( $OutputDebug.IsPresent -eq $true )
+            {
+                $my_debug_flag = $true
+            }
+
 ## Script
 
 - basics: https://jmmv.dev/2020/10/powershell-cmdlet-params.html
 - parameters must be first in script.
-- I can't get defaults to work... so set defaults later.
+- I can't get defaults to work inside param structure... so set defaults later.
 - types of parameters: https://docs.microsoft.com/en-us/powershell/scripting/developer/cmdlet/types-of-cmdlet-parameters?view=powershell-7.1
 - Example:
 
