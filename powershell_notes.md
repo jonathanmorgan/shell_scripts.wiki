@@ -886,7 +886,7 @@ Tutorials:
 
     - https://stackoverflow.com/questions/47722158/run-a-separate-powershell-script-asynchronously-while-continuing-the-current-scr
     - `Start-Process PowerShell -Argument "C:\MyScript.ps1"`
-    - for complex argument sets, make a list of the script path plus each token in the command (everything separated by spaces) and pass that as -Argument.
+    - for complex argument sets, make a list of the script path plus each token in the command (everything separated by spaces) and pass that as `-ArgumentList` (which could be a string that will get split on spaces, or could be an Array of the space-separated tokens).
 
 ## `Start-Sleep`
 
