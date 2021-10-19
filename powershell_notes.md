@@ -783,7 +783,7 @@ Tutorials:
 
 - `ConvertFrom-Json` documentation - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-7.1
 - Pipe to `ConvertFrom-Json` to convert a stream of characters that contains JSON into a JSON object model that is easier to interact with.
-- Usage, and good deatils on how it works under the hood: https://stackoverflow.com/questions/33520699/iterating-through-a-json-file-powershell
+- Usage, and good details on how it works under the hood: https://stackoverflow.com/questions/33520699/iterating-through-a-json-file-powershell
 
     - note: it is converting to a strange type of object that isn't super-easy or intuitive to work with.
 
@@ -832,6 +832,7 @@ Tutorials:
 - More notes:
 
     - folks discussing the problem of PSObjects and hash tables that led to the good link above: https://social.technet.microsoft.com/Forums/windows/en-US/7413fa8b-cd3e-4150-9192-3b5863f88bd4/how-to-output-entire-content-of-json-nested-hash-table-in-poweshell
+    - multiple keys of same name result in list of the values: https://stackoverflow.com/questions/53564363/powershell-json-duplicate-keys-condense-values-to-single-array
 
 # Processes
 
