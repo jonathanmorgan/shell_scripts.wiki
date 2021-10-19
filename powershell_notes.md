@@ -45,6 +45,7 @@
 
 # Parameters
 
+- good and detailed overview of `param()` structure: https://www.improvescripting.com/how-to-create-parameters-in-powershell/
 - Check if switch parameter is present: https://stackoverflow.com/questions/56809557/how-to-check-if-a-powershell-switch-parameter-is-absent-or-false
 
     - call `.IsPresent()` on the parameter variable.
