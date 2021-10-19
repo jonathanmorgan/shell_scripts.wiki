@@ -315,8 +315,11 @@
 
 ## convert boolean string to Boolean
 
-- https://stackoverflow.com/questions/27484682/safely-converting-string-to-bool-in-powershell
-- `[System.Convert]::ToBoolean($a)`
+- `$boolean_variable = [System.Convert]::ToBoolean($string_variable)`
+- Notes:
+
+    - https://www.jonathanmedd.net/2012/05/powershell-quick-tip-converting-a-string-to-a-boolean-value.html
+    - https://stackoverflow.com/questions/27484682/safely-converting-string-to-bool-in-powershell
 
 # Arrays
 
