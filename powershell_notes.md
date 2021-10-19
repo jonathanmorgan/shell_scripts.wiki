@@ -313,6 +313,10 @@
 
         $output_folder_path = Split-Path -Path "${output_file_path}"
 
+## convert boolean string to Boolean
+
+- https://stackoverflow.com/questions/27484682/safely-converting-string-to-bool-in-powershell
+
 # Arrays
 
 - create empty array: `@()`
