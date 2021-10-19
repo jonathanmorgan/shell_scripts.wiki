@@ -492,10 +492,20 @@ Move file - `Move-Item`
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-7.1
 - https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1
-- function return:
 
-    - https://theitbros.com/powershell-function-return/
-    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-7.1
+## function return
+
+- Note, this doesn't work like a standard method or function return - it does something in relation to streams, everything that happens in the function becomes part of the output or something, etc.
+- If you need a function to return something, especially something complicated like a hash table, list, or JSON object, store it in a Script variable and reference that variable after the call to retrieve the output.
+
+    - this could be either a direct variable reference, or a "get" function that just retrieves the variable contents and returns them (it works fine if it is the only thing in the function), for use in accessing the contents of the variable within a module.
+
+- More information:
+
+    - return documentation: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-7.1
+    - more details on how it works: https://theitbros.com/powershell-function-return/
+    - possible ways to get it to work (that did not work for me): https://evotec.xyz/powershell-returning-one-object-from-function-as-an-array/
+    - more on this issue of return returning everything a function does: https://www.reddit.com/r/PowerShell/comments/5zc7w1/help_returning_hashtables_from_functions/
 
 # Classes
 
@@ -717,6 +727,48 @@ Tutorials:
 - Usage, and good deatils on how it works under the hood: https://stackoverflow.com/questions/33520699/iterating-through-a-json-file-powershell
 
     - note: it is converting to a strange type of object that isn't super-easy or intuitive to work with.
+
+- Notes on dealing with the PSObject instance(s) that come back from `ConvertFrom-Json`:
+
+    - https://stackoverflow.com/questions/22002748/hashtables-from-convertfrom-json-have-different-type-from-powershells-built-in-h
+    - includes code to convert from PSObject to Hash Table:
+
+            function ConvertPSObjectToHashtable
+            {
+                param (
+                    [Parameter(ValueFromPipeline)]
+                    $InputObject
+                )
+            
+                process
+                {
+                    if ($null -eq $InputObject) { return $null }
+            
+                    if ($InputObject -is [System.Collections.IEnumerable] -and $InputObject -isnot [string])
+                    {
+                        $collection = @(
+                            foreach ($object in $InputObject) { ConvertPSObjectToHashtable $object }
+                        )
+            
+                        Write-Output -NoEnumerate $collection
+                    }
+                    elseif ($InputObject -is [psobject])
+                    {
+                        $hash = @{}
+            
+                        foreach ($property in $InputObject.PSObject.Properties)
+                        {
+                            $hash[$property.Name] = ConvertPSObjectToHashtable $property.Value
+                        }
+            
+                        $hash
+                    }
+                    else
+                    {
+                        $InputObject
+                    }
+                }
+            }
 
 # Processes
 
