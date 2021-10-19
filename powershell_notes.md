@@ -164,6 +164,24 @@
 
     - https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-null?view=powershell-7.1
 
+# Numbers
+
+- check if variable is numeric type: https://stackoverflow.com/questions/10928030/in-powershell-how-can-i-test-if-a-variable-holds-a-numeric-value
+
+    - Code:
+
+            function isNumeric( $value_in )
+            {
+                # return reference
+                $is_numeric_out = $false
+            
+                $is_numeric_out = $value_in -is [byte] -or $value_in -is [int16] -or $value_in -is [int32]  -or $value_in -is [int64]  `
+                   -or $value_in -is [sbyte] -or $value_in -is [uint16] -or  $value_in -is [uint32] -or $value_in -is [uint64] `
+                   -or $_ -is [float] -or $_ -is [double] -or $_ -is [decimal]
+            
+                return $is_numeric_out
+            } #-- END function isNumeric() --#
+
 # Dates
 
 - Get-Date (like unix "time"): https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-date?view=powershell-7.1
