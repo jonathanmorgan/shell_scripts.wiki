@@ -707,6 +707,13 @@ Tutorials:
 
 - Examples of working with JSON: https://social.technet.microsoft.com/Forums/windowsserver/en-US/e5339aec-8ba0-4c4f-9286-88e93489c9ae/iterating-through-json-file-powershell
 
+## ConvertFrom-Json
+
+- Pipe to `ConvertFrom-Json` to convert a stream of characters that contains JSON into a JSON object model that is easier to interact with.
+- Usage, and good deatils on how it works under the hood: https://stackoverflow.com/questions/33520699/iterating-through-a-json-file-powershell
+
+    - note: it is converting to a strange type of object that isn't super-easy or intuitive to work with.
+
 # Processes
 
 ## `Start-Process`
