@@ -703,6 +703,10 @@ Tutorials:
 
         Expand-Archive -LiteralPath 'C:\Archives\Draft.Zip' -DestinationPath C:\Reference
 
+# JSON
+
+- Examples of working with JSON: https://social.technet.microsoft.com/Forums/windowsserver/en-US/e5339aec-8ba0-4c4f-9286-88e93489c9ae/iterating-through-json-file-powershell
+
 # Processes
 
 ## `Start-Process`
