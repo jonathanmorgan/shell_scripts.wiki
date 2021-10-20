@@ -41,7 +41,8 @@
 
 ## Operators
 
-    - official M$ doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.1
+    - operators doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.1
+    - assignment operators: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_assignment_operators?view=powershell-7.1
     - https://ss64.com/ps/syntax-operators.html
 
 ## back-tick escape character
@@ -599,11 +600,30 @@ Move file - `Move-Item`
 
 ## for-each
 
+- `foreach` language construct: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_foreach?view=powershell-7.1
+
+    - example:
+
+            # foreach ($<item> in $<collection>){<statement list>}
+            foreach ( $key in $hash_table.keys )
+            {
+                $value = $hash_table[ "${key}" ]
+                Write-Host "- ${key} --> ${value}"
+            }
+
 - `ForEach-Object` commandlet: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/foreach-object?view=powershell-7.1
 - basic syntax: https://teckangaroo.com/what-is-percentage-sign-in-powershell/
 - % notation:
 
     - https://social.technet.microsoft.com/Forums/windowsserver/en-US/816d1763-6d9e-4c03-b2dd-2fe13507ca88/what-does-quotquot-mean-in-powershell-syntax
+
+## while
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_while?view=powershell-7.1
+- example:
+
+        # while (<condition>){<statement list>}
+        while ( $test_value -eq $true ) { Write-Host "looping... forever..." }
 
 # Functions
 
@@ -746,6 +766,16 @@ Move file - `Move-Item`
 
     - https://stackoverflow.com/questions/5881174/redirecting-output-to-null-in-powershell-but-ensuring-the-variable-remains-set
     - https://www.vistax64.com/threads/is-there-an-equivalent-to-dev-null.75056/
+    - https://jameswassinger.com/all-articles/using-powershell-redirection-for-script-logging
+
+        - Examples:
+
+                .\script.ps1 *> script.log
+                &{
+                   Write-Warning "hello"
+                   Write-Error "hello"
+                   Write-Output "hi"
+                } 3>&1 2>&1 > P:\Temp\redirection.log
 
 - during execution of script: https://stackoverflow.com/questions/1215260/how-to-redirect-the-output-of-a-powershell-to-a-file-during-its-execution
 
