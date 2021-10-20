@@ -782,6 +782,109 @@ Notes:
     - from https://devblogs.microsoft.com/scripting/powertip-use-powershell-to-get-computer-name/
     - beware - environment variable could be changed by user or other programs...
 
+### System Performance Profiling
+
+This is a mess on windows - nothing equivalent to `top` to tie it all together and put a bow on it for you.
+
+Notes:
+
+- https://stackoverflow.com/questions/6298941/how-do-i-find-the-cpu-and-ram-usage-using-powershell
+- https://www.powershellbros.com/run-script-to-check-cpu-and-memory-utilization/
+
+#### CPU and processes
+
+The different methods to capture CPU usage seem to return different values at roughly the same point in time, and to not correlate with each other over time. So... perhaps just buy monitoring software?
+
+Example:
+
+    $cpu_wmic_loadpercentage = wmic cpu get loadpercentage
+    $cpu_w32p_loadpercentage = (Get-CimInstance -Class Win32_Processor).LoadPercentage
+    $cpu_w32p_load_average = (Get-WmiObject -Class win32_processor -ErrorAction Stop | Measure-Object -Property LoadPercentage -Average | Select-Object Average).Average
+    if ( $include_cpu_average_in -eq $true )
+    {
+        $cpu_average = ( GET-COUNTER -Counter "\Processor(_Total)\% Processor Time" -SampleInterval 2 -MaxSamples 5 | Select-Object -ExpandProperty countersamples | Select-Object -ExpandProperty cookedvalue | Measure-Object -Average ).average
+    }
+    else
+    {
+        $cpu_average = "N/A"
+    }
+    $proc_count = (Get-Process).Count
+    $service_count = (Get-Service).Count
+    $running_service_count = (Get-Service | Where-Object Status -eq "Running").Count
+
+Notes:
+
+- https://stackoverflow.com/questions/6298941/how-do-i-find-the-cpu-and-ram-usage-using-powershell
+
+#### memory
+
+Example:
+
+    # get memory info. Uses `WIN32_OperatingSystem` class:
+    $comp_object = Get-WmiObject -Class WIN32_OperatingSystem
+    $mem_total = $comp_object.TotalVisibleMemorySize
+    $mem_free = $comp_object.FreePhysicalMemory
+    $mem_used = $mem_total - $mem_free
+    $swap_total = $comp_object.TotalVirtualMemorySize
+    $swap_free = $comp_object.FreeVirtualMemory
+    $swap_used = $swap_total - $swap_free
+
+Notes:
+
+- This code is based on a more thorough function: https://docs.microsoft.com/en-us/archive/blogs/timid/getting-computer-memory-usage
+- Full function included below in case the archive ever goes away:
+
+        function Get-ComputerMemory {
+             param (
+                 [Parameter( 
+                     Position = 0,  
+                     ValueFromPipeline = $true, 
+                     ValueFromPipelineByPropertyName = $true 
+                 )] [String[]]$ComputerName = @($env:COMPUTERNAME.ToLower()),
+                 [int]$digits = 3
+             );
+             process {
+                 foreach ($computer in $ComputerName ) {
+                     $object = 1 | Select-Object ComputerName, TotalPhysicalMemoryGB, FreePhysicalMemoryGB, UsedPhysicalMemory, TotalVirtualMemoryGB, FreeVirtualMemoryGB, UsedVirtualMemory;
+            
+                     Write-Progress "Get-WmiObject Win32_ComputerSystem" "-ComputerName $computer"
+                     $wmiCompSys = Get-WmiObject Win32_ComputerSystem -ComputerName $computer;
+                     if (!$wmiCompSys) { 
+                         Write-Warning "Unable to get Win32_ComputerSystem data from $computer"; 
+                     }
+
+                     Write-Progress "Get-WmiObject Win32_OperatingSystem" "-ComputerName $computer"
+                     $wmiOpSys = Get-WmiObject Win32_OperatingSystem -ComputerName $computer;
+                     if (!$wmiOpSys) {
+                         Write-Warning "Unable to get Win32_OperatingSystem data from $computer";
+                     }
+            
+                     $object.ComputerName = $computer.ToLower();
+            
+                     # normalize to GB. NOTE: Win32_OperatingSystem returns KB while Win32_ComputerSystem returns bytes.
+                     $totalPhys = $wmiCompSys.TotalPhysicalMemory / 1GB;
+                     $freePhys = $wmiOpSys.FreePhysicalMemory / 1MB;
+                     $totalVirt = $wmiOpSys.TotalVirtualMemorySize / 1MB;
+                     $freeVirt = $wmiOpSys.FreeVirtualMemory / 1MB
+            
+                     $object.TotalPhysicalMemoryGB = ("{0:N$digits}" -f ($totalPhys + .5)) -as [float];
+                     $object.FreePhysicalMemoryGB = ("{0:N$digits}" -f ($freePhys + .5)) -as [float];
+                     $object.UsedPhysicalMemory = [int]((100 * (1 - ($freePhys/$totalPhys))) + .5);
+ 
+                     $object.TotalVirtualMemoryGB = ("{0:N$digits}" -f ($totalVirt + .5)) -as [float];
+                     $object.FreeVirtualMemoryGB = ("{0:N$digits}" -f  ($freeVirt + .5)) -as [float];
+                     $object.UsedVirtualMemory = [int]((100 * (1 - ($freeVirt/$totalVirt))) + .5);
+            
+                     $object;
+                 }
+             }
+        }
+
+- Basic information:
+
+    - includes link to the thorough function above: https://community.spiceworks.com/topic/2203430-powershell-get-memory-use-or-get-free-memory
+    - calculate percent memory usage: https://shellgeek.com/powershell-get-memory-usage/
+
 # Output
 
 ## to screen - `Write-Host`
