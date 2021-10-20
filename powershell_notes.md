@@ -13,6 +13,7 @@
 
 - https://www.varonis.com/blog/windows-powershell-tutorials/
 - https://www.powershelladmin.com/wiki/Main_Page
+- bash-to-powershell: https://mathieubuisson.github.io/powershell-linux-bash/
 
 ## development
 
@@ -22,7 +23,21 @@
 ## running powershell scripts
 
 - https://adamtheautomator.com/run-powershell-script/
-- remotely, using `Invoke-Command`: https://4sysops.com/archives/use-powershell-invoke-command-to-run-scripts-on-remote-computers/
+- using `Invoke-Command`:
+    
+    - `Invoke-Command` documentation: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/invoke-command?view=powershell-7.1
+    - remotely:
+
+        - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote?view=powershell-7.1
+        - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote_jobs?view=powershell-7.1
+        - https://4sysops.com/archives/use-powershell-invoke-command-to-run-scripts-on-remote-computers/
+
+- in the background, in jobs (multi-threaded, not multi-process):
+
+    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_jobs?view=powershell-7.1&viewFallbackFrom=powershell-6
+    - https://stackoverflow.com/questions/185575/powershell-equivalent-of-bash-ampersand-for-forking-running-background-proce
+    - `Start-Job`: https://www.tutorialspoint.com/how-to-run-powershell-commands-in-background
+    - for separate process, see "Processes --> Start-Process" below, on starting a separate PowerShell process and passing it a script to run, with parameters.
 
 ## Operators
 
@@ -508,6 +523,11 @@ Move file - `Move-Item`
 
     - https://www.thewindowsclub.com/delete-files-and-folders-using-powershell
     - Other options: https://devblogs.microsoft.com/scripting/the-best-way-to-use-powershell-to-delete-folders/
+
+## `Invoke-Item` - open item with default program
+
+- Use the `Invoke-Item` commandlet to open an item in its default handling program (for example, for `test.docx`, open it in Word).
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/invoke-item?view=powershell-7.1
 
 # Running commands stored in variables
 
