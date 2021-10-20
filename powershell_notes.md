@@ -761,8 +761,6 @@ Notes:
 
 # Output
 
-- ignoring output (like `> /dev/null`): https://stackoverflow.com/questions/5260125/whats-the-better-cleaner-way-to-ignore-output-in-powershell
-
 ## to screen - `Write-Host`
 
 - use `Write-Host`.
@@ -831,22 +829,33 @@ Notes:
 
 ## Redirect output
 
-- when invoking script or calling command:
+### when invoking script or calling command
 
-    - https://stackoverflow.com/questions/5881174/redirecting-output-to-null-in-powershell-but-ensuring-the-variable-remains-set
-    - https://www.vistax64.com/threads/is-there-an-equivalent-to-dev-null.75056/
-    - https://jameswassinger.com/all-articles/using-powershell-redirection-for-script-logging
+- https://stackoverflow.com/questions/5881174/redirecting-output-to-null-in-powershell-but-ensuring-the-variable-remains-set
+- https://www.vistax64.com/threads/is-there-an-equivalent-to-dev-null.75056/
+- https://jameswassinger.com/all-articles/using-powershell-redirection-for-script-logging
 
-        - Examples:
+    - Examples:
 
-                .\script.ps1 *> script.log
-                &{
-                   Write-Warning "hello"
-                   Write-Error "hello"
-                   Write-Output "hi"
-                } 3>&1 2>&1 > P:\Temp\redirection.log
+            .\script.ps1 *> script.log
+            &{
+               Write-Warning "hello"
+               Write-Error "hello"
+               Write-Output "hi"
+            } 3>&1 2>&1 > P:\Temp\redirection.log
 
-- during execution of script: https://stackoverflow.com/questions/1215260/how-to-redirect-the-output-of-a-powershell-to-a-file-during-its-execution
+- ignoring output (like `> /dev/null`): https://stackoverflow.com/questions/5260125/whats-the-better-cleaner-way-to-ignore-output-in-powershell
+
+### within script - `Start-Transcript`
+
+- `Start-Transcript`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.host/start-transcript?view=powershell-7.1
+- `Stop-Transcript`: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.host/stop-transcript?view=powershell-7.1
+- using `Start-Transcript` and `Stop-Transcript` to capture output to file:
+
+    - https://www.tutorialspoint.com/how-to-use-a-transcript-in-powershell
+    - https://sid-500.com/2017/07/15/powershell-documenting-your-work-with-start-transcript/
+
+- during execution of script, and other options: https://stackoverflow.com/questions/1215260/how-to-redirect-the-output-of-a-powershell-to-a-file-during-its-execution
 
 # Tasks
 
