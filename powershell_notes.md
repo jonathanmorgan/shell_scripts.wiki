@@ -734,6 +734,15 @@ Move file - `Move-Item`
     - https://stackoverflow.com/questions/53486130/powershell-add-content-with-multiple-variables-to-columns    
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.1
 
+## Redirect output
+
+- when invoking script or calling command:
+
+    - https://stackoverflow.com/questions/5881174/redirecting-output-to-null-in-powershell-but-ensuring-the-variable-remains-set
+    - https://www.vistax64.com/threads/is-there-an-equivalent-to-dev-null.75056/
+
+- during execution of script: https://stackoverflow.com/questions/1215260/how-to-redirect-the-output-of-a-powershell-to-a-file-during-its-execution
+
 # Create random data
 
 - `New-RandomData` commandlet - good function that does everything for you:
