@@ -1,6 +1,9 @@
 # Basics
 
 - check powershell version: https://adamtheautomator.com/powershell-version/
+
+        (Get-Host).Version
+
 - find folder location of currently running script: `$my_directory = $PSScriptRoot`
 
     - more options:
