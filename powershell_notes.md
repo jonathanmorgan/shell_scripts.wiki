@@ -209,7 +209,9 @@
 
         $date | Get-Member
 
-# Numbers
+# Data Types
+
+## Numbers
 
 - check if variable is numeric type: https://stackoverflow.com/questions/10928030/in-powershell-how-can-i-test-if-a-variable-holds-a-numeric-value
 
@@ -232,7 +234,7 @@
     - https://stackoverflow.com/questions/33707193/how-to-convert-string-to-integer-in-powershell
     - https://adamtheautomator.com/powershell-convert-string-to-int/
 
-# Dates
+## Dates
 
 - Get-Date (like unix "time"): https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-date?view=powershell-7.1
 - Example with unix-style format string:
@@ -245,11 +247,11 @@
 
     - from https://stackoverflow.com/questions/45689471/windows-iso-8601-timestamp
 
-# Strings
+## Strings
 
 - join string array into string: https://morgantechspace.com/2021/01/how-to-join-string-array-into-one-string-in-powershell.html
 
-## special characters
+### special characters
 
 - special characters: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_special_characters?view=powershell-7.1
 - quoting rules: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules?view=powershell-7.1
@@ -261,7 +263,7 @@
     - https://devblogs.microsoft.com/scripting/remove-unwanted-quotation-marks-from-csv-files-by-using-powershell/
     - https://stackoverflow.com/questions/14816571/powershell-remove-or-replace-quote-marks-from-variable
  
-## Find and replace
+### Find and replace
    
 - find 
 
@@ -295,7 +297,7 @@
             }
             #-- END function clean_string() --#
 
-## delimited strings - split
+### delimited strings - split
 
 - parsing strings with delimiters - Split() method:
 
@@ -318,14 +320,14 @@
         - split on white space: `-split "red yellow blue green"`
         - split on a different character: `"Lastname:FirstName:Address" -split ":"`
     
-## command output
+### command output
 
 - storing result of commands in variables:
 
     - https://mikefrobbins.com/2014/03/28/powershell-output-the-result-of-a-command-and-assign-it-to-a-variable-in-one-line/
     - https://stackoverflow.com/questions/10072911/store-a-cmdlets-result-value-in-a-variable-in-powershell
 
-## path strings - `Split_Path`
+### path strings - `Split_Path`
 
 `Split-Path` - Parse strings that are paths to get elements of path (file name, containing folder path, etc.).
 
@@ -339,7 +341,7 @@
 
         $output_folder_path = Split-Path -Path "${output_file_path}"
 
-## convert boolean string to Boolean
+### convert boolean string to Boolean
 
 - `$boolean_variable = [System.Convert]::ToBoolean($string_variable)`
 - Notes:
@@ -347,7 +349,7 @@
     - https://www.jonathanmedd.net/2012/05/powershell-quick-tip-converting-a-string-to-a-boolean-value.html
     - https://stackoverflow.com/questions/27484682/safely-converting-string-to-bool-in-powershell
 
-# Arrays
+## Arrays
 
 - create empty array: `@()`
 
@@ -373,7 +375,7 @@
     - arrays deep dive: https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-arrays?view=powershell-7.1
     - more info: https://www.varonis.com/blog/powershell-array/
 
-# Hash Tables
+## Hash Tables
 
 - create empty hash table: `@{}`
 
@@ -536,9 +538,11 @@ Move file - `Move-Item`
 - Use the `Invoke-Item` commandlet to open an item in its default handling program (for example, for `test.docx`, open it in Word).
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/invoke-item?view=powershell-7.1
 
-# Running commands stored in variables
+# Invocation
 
-## & operator
+## Running commands stored in variables
+
+### & operator
 
 - `& $command_name $param_list`
 
@@ -551,7 +555,7 @@ Move file - `Move-Item`
             $test_output = & $test_command $test_args
             Write-Host "command output (test3): ${test_output}"
 
-## Invoke-Expression
+### Invoke-Expression
 
 - `Invoke-Expression`
 
@@ -559,20 +563,48 @@ Move file - `Move-Item`
     - Example: `Invoke-Expression $command_text`
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-expression?view=powershell-7.1
 
-## `&` vs. `Invoke-Expression`
+### `&` vs. `Invoke-Expression`
 
 - code: https://stackoverflow.com/questions/3592851/executing-a-command-stored-in-a-variable-from-powershell
 - https://stackoverflow.com/questions/50018274/why-does-invoke-operator-and-invoke-expression-produce-different-results-for
 - PowerShell team saying to use `&` rather than `Invoke-Expression`: https://devblogs.microsoft.com/powershell/invoke-expression-considered-harmful/
 - discussion: https://www.vistax64.com/threads/invoke-expression-vs.109699/
 
-## Capturing output of a command
+### Capturing output of a command
 
 - essentially, just assign the result of the command invocation to a variable (Powershell > bash here, I think).
 - Links:
     
     - discussion and notes: https://stackoverflow.com/questions/8097354/how-do-i-capture-the-output-into-a-variable-from-an-external-process-in-powershe
     - https://stackoverflow.com/questions/8423368/how-to-capture-output-in-a-variable-rather-than-a-logfile
+## Processes
+
+- Process object: https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process?view=net-5.0
+- Get ID of a process you've started: https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process.id?view=net-5.0#System_Diagnostics_Process_Id
+
+### `Start-Process`
+
+- `Start-Process` doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process?view=powershell-7.1
+- Use `Start-Process` to start separate processes in a powershell script:
+
+        Start-Process SAS -ArgumentList "-sysin ""C:\Temp\myProgram.sas""" -Wait
+
+    - WHERE:
+
+        - `-Wait` - tells Start-Process to block until process completes.
+        - `-ArgumentList` - lets you pass arguments directly to the process.
+
+- more info: https://adamtheautomator.com/start-process/
+
+    - includes link to `Invoke-Process` custom commandlet...
+
+- How to run a powershell script in a separate process:
+
+    - https://stackoverflow.com/questions/47722158/run-a-separate-powershell-script-asynchronously-while-continuing-the-current-scr
+    - `Start-Process PowerShell -Argument "C:\MyScript.ps1"`
+    - for complex argument sets, make a list of the script path plus each token in the command (everything separated by spaces) and pass that as `-ArgumentList` (which could be a string that will get split on spaces, or could be an Array of the space-separated tokens).
+
+- calling processes on remote machines: https://social.technet.microsoft.com/Forums/Azure/en-US/7e5d19ba-e22c-43d9-883d-0286ab6cdef5/executing-powershell-script-with-parameters-remotely
 
 # Program Control
 
@@ -625,12 +657,28 @@ Move file - `Move-Item`
         # while (<condition>){<statement list>}
         while ( $test_value -eq $true ) { Write-Host "looping... forever..." }
 
-# Functions
+## `Start-Sleep`
+
+`Start-Sleep` lets you pause execution of a powershell script for any number of minues and milliseconds, summed if both are present.
+
+- Notes:
+
+    - `Start-Sleep` doc - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/start-sleep?view=powershell-7.1
+    - `Start-Sleep` usage, and other options: https://adamtheautomator.com/powershell-pause/
+
+- Examples:
+
+        # sleep for 5 seconds.
+        Start-Sleep -Seconds 5
+
+# Program/Script structure
+
+## Functions
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-7.1
 - https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.1
 
-## function return
+### function return
 
 - Note, this doesn't work like a standard method or function return - it does something in relation to streams, everything that happens in the function becomes part of the output or something, etc.
 - If you need a function to return something, especially something complicated like a hash table, list, or JSON object, store it in a Script variable and reference that variable after the call to retrieve the output.
@@ -644,11 +692,30 @@ Move file - `Move-Item`
     - possible ways to get it to work (that did not work for me): https://evotec.xyz/powershell-returning-one-object-from-function-as-an-array/
     - more on this issue of return returning everything a function does: https://www.reddit.com/r/PowerShell/comments/5zc7w1/help_returning_hashtables_from_functions/
 
-# Classes
+## Classes
 
 - You can make classes in Powershell!: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_classes?view=powershell-7.1
 
-# User information
+## modules - function libraries
+
+Modules are files of powershell functions. They can also contain module variables, to help with processing.
+
+Notes:
+
+- modules overview: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_modules?view=powershell-7.1
+- good resource on module variables: https://powershell.anovelidea.org/powershell/how-i-implement-module-variables/
+- more detailed overview: https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/10-script-modules?view=powershell-7.1
+- example module: https://dennisspan.com/powershell-function-library/
+- old, includes module manifests: https://mikefrobbins.com/2013/07/04/how-to-create-powershell-script-modules-and-module-manifests/
+
+### Import-Module
+
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/import-module?view=powershell-7.1
+- Example: TK tomorrow
+
+# Entity Information
+
+## User information
 
 - SID is unique ID for user.
 - get SID of user:
@@ -672,7 +739,7 @@ Move file - `Move-Item`
             $user_sid = $user_info.User.Value
             Write-Host "running as SID: $user_sid; username: $user_username ( user info: $user_info )"
 
-# System Information
+## System Information
 
 - system name and FQDN:
 
@@ -693,6 +760,8 @@ Move file - `Move-Item`
     - beware - environment variable could be changed by user or other programs...
 
 # Output
+
+- ignoring output (like `> /dev/null`): https://stackoverflow.com/questions/5260125/whats-the-better-cleaner-way-to-ignore-output-in-powershell
 
 ## to screen - `Write-Host`
 
@@ -779,7 +848,9 @@ Move file - `Move-Item`
 
 - during execution of script: https://stackoverflow.com/questions/1215260/how-to-redirect-the-output-of-a-powershell-to-a-file-during-its-execution
 
-# Create random data
+# Tasks
+
+## Create random data
 
 - `New-RandomData` commandlet - good function that does everything for you:
 
@@ -819,13 +890,7 @@ Move file - `Move-Item`
     - using fsutil (just writes 0s to file): https://www.windows-commandline.com/how-to-create-large-dummy-file/
     - generate lots of files in a loop (powershell): https://bielaszka.com/how-to-generate-large-files-with-random-content-in-powershell/
 
-# Archive files (zip)
-
-- `Compress-Archive` - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/compress-archive?view=powershell-7.1
-
-Notes:
-
-# Verifying file hashes
+## Verifying file hashes
 
 - Checking hash values for files in Powershell:
 - `CertUtil`
@@ -836,7 +901,7 @@ Notes:
         - <file_path> = path to file you want to hash.
         - <hash_algorithm> = hash algorithm (“sha256”, “md5”, etc.)
 
-## `Get-FileHash`
+### `Get-FileHash`
 
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash
     - Example: `Get-FileHash <file_path> -Algorithm MD5`
@@ -850,7 +915,7 @@ Notes:
         - looks like no way to check a file against its previously generated hash (like in sha256sum).
         - commandlet to check if you have the hash value and algorithm: https://www.christopherkeim.com/post/verify-file-hash-with-powershell
 
-# Zip files
+## Zip files
 
 One uses `Compress-Archive` and `Expand-Archive` to create and unpack zip files in Powershell.
 
@@ -859,25 +924,25 @@ Tutorials:
 - https://www.howtogeek.com/670314/how-to-zip-and-unzip-files-using-powershell/
 - https://adamtheautomator.com/powershell-unzip/
 
-## `Compress-Archive`
+### `Compress-Archive`
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/compress-archive?view=powershell-7.1
 - Example compressing a directory including the root directory:
 
         Compress-Archive -LiteralPath C:\Reference -DestinationPath C:\Archives\Draft.zip
 
-## `Expand-Archive`
+### `Expand-Archive`
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/expand-archive?view=powershell-7.1
 - Example uncompressing directory archive:
 
         Expand-Archive -LiteralPath 'C:\Archives\Draft.Zip' -DestinationPath C:\Reference
 
-# JSON
+## JSON
 
 - Examples of working with JSON: https://social.technet.microsoft.com/Forums/windowsserver/en-US/e5339aec-8ba0-4c4f-9286-88e93489c9ae/iterating-through-json-file-powershell
 
-## ConvertFrom-Json
+### ConvertFrom-Json
 
 - `ConvertFrom-Json` documentation - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-7.1
 - Pipe to `ConvertFrom-Json` to convert a stream of characters that contains JSON into a JSON object model that is easier to interact with.
@@ -931,49 +996,6 @@ Tutorials:
 
     - folks discussing the problem of PSObjects and hash tables that led to the good link above: https://social.technet.microsoft.com/Forums/windows/en-US/7413fa8b-cd3e-4150-9192-3b5863f88bd4/how-to-output-entire-content-of-json-nested-hash-table-in-poweshell
     - multiple keys of same name result in list of the values: https://stackoverflow.com/questions/53564363/powershell-json-duplicate-keys-condense-values-to-single-array
-
-# Processes
-
-- Process object: https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process?view=net-5.0
-- Get ID of a process you've started: https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process.id?view=net-5.0#System_Diagnostics_Process_Id
-
-## `Start-Process`
-
-- `Start-Process` doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process?view=powershell-7.1
-- Use `Start-Process` to start separate processes in a powershell script:
-
-        Start-Process SAS -ArgumentList "-sysin ""C:\Temp\myProgram.sas""" -Wait
-
-    - WHERE:
-
-        - `-Wait` - tells Start-Process to block until process completes.
-        - `-ArgumentList` - lets you pass arguments directly to the process.
-
-- more info: https://adamtheautomator.com/start-process/
-
-    - includes link to `Invoke-Process` custom commandlet...
-
-- How to run a powershell script in a separate process:
-
-    - https://stackoverflow.com/questions/47722158/run-a-separate-powershell-script-asynchronously-while-continuing-the-current-scr
-    - `Start-Process PowerShell -Argument "C:\MyScript.ps1"`
-    - for complex argument sets, make a list of the script path plus each token in the command (everything separated by spaces) and pass that as `-ArgumentList` (which could be a string that will get split on spaces, or could be an Array of the space-separated tokens).
-
-- calling processes on remote machines: https://social.technet.microsoft.com/Forums/Azure/en-US/7e5d19ba-e22c-43d9-883d-0286ab6cdef5/executing-powershell-script-with-parameters-remotely
-
-## `Start-Sleep`
-
-`Start-Sleep` lets you pause execcution of a powershell script for any number of minues and milliseconds, summed if both are present.
-
-- Notes:
-
-    - `Start-Sleep` doc - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/start-sleep?view=powershell-7.1
-    - `Start-Sleep` usage, and other options: https://adamtheautomator.com/powershell-pause/
-
-- Examples:
-
-        # sleep for 5 seconds.
-        Start-Sleep -Seconds 5
 
 # Specific programs
 
@@ -1057,23 +1079,6 @@ Notes:
 -- specials - preserve special files
 
 rsync -avWH
-
-# modules - function libraries
-
-Modules are files of powershell functions. They can also contain module variables, to help with processing.
-
-Notes:
-
-- modules overview: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_modules?view=powershell-7.1
-- good resource on module variables: https://powershell.anovelidea.org/powershell/how-i-implement-module-variables/
-- more detailed overview: https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/10-script-modules?view=powershell-7.1
-- example module: https://dennisspan.com/powershell-function-library/
-- old, includes module manifests: https://mikefrobbins.com/2013/07/04/how-to-create-powershell-script-modules-and-module-manifests/
-
-## Import-Module
-
-- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/import-module?view=powershell-7.1
-- Example: TK tomorrow
 
 # troubleshooting
 
