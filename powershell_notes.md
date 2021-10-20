@@ -1,6 +1,13 @@
 # Basics
 
 - check powershell version: https://adamtheautomator.com/powershell-version/
+- find folder location of currently running script: `$my_directory = $PSScriptRoot`
+
+    - more options:
+
+        - https://stackoverflow.com/questions/40475853/how-to-find-location-path-of-current-script-in-powershell
+        - https://stackoverflow.com/questions/5466329/whats-the-best-way-to-determine-the-location-of-the-current-powershell-script
+        - https://www.tutorialspoint.com/how-to-get-the-path-of-the-currently-executing-script-in-powershell
 
 ## tutorials
 
@@ -15,12 +22,7 @@
 ## running powershell scripts
 
 - https://adamtheautomator.com/run-powershell-script/
-- find folder location of currently running script: `$my_directory = $PSScriptRoot`
-- more options:
-
-    - https://stackoverflow.com/questions/40475853/how-to-find-location-path-of-current-script-in-powershell
-    - https://stackoverflow.com/questions/5466329/whats-the-best-way-to-determine-the-location-of-the-current-powershell-script
-    - https://www.tutorialspoint.com/how-to-get-the-path-of-the-currently-executing-script-in-powershell
+- remotely, using `Invoke-Command`: https://4sysops.com/archives/use-powershell-invoke-command-to-run-scripts-on-remote-computers/
 
 ## Operators
 
@@ -509,6 +511,8 @@ Move file - `Move-Item`
 
 # Running commands stored in variables
 
+## & operator
+
 - `& $command_name $param_list`
 
     - `&` command accepts the string name of the command you want to run, and then a list of the params you want to pass to the command. It returns the output from execution of the command.
@@ -520,26 +524,28 @@ Move file - `Move-Item`
             $test_output = & $test_command $test_args
             Write-Host "command output (test3): ${test_output}"
 
+## Invoke-Expression
+
 - `Invoke-Expression`
 
     - Just treats the string passed to it as a complete command, including parsing arguments by splitting on spaces.
     - Example: `Invoke-Expression $command_text`
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-expression?view=powershell-7.1
 
-- `&` vs. `Invoke-Expression`:
+## `&` vs. `Invoke-Expression`
 
-    - code: https://stackoverflow.com/questions/3592851/executing-a-command-stored-in-a-variable-from-powershell
-    - https://stackoverflow.com/questions/50018274/why-does-invoke-operator-and-invoke-expression-produce-different-results-for
-    - PowerShell team saying to use `&` rather than `Invoke-Expression`: https://devblogs.microsoft.com/powershell/invoke-expression-considered-harmful/
-    - discussion: https://www.vistax64.com/threads/invoke-expression-vs.109699/
+- code: https://stackoverflow.com/questions/3592851/executing-a-command-stored-in-a-variable-from-powershell
+- https://stackoverflow.com/questions/50018274/why-does-invoke-operator-and-invoke-expression-produce-different-results-for
+- PowerShell team saying to use `&` rather than `Invoke-Expression`: https://devblogs.microsoft.com/powershell/invoke-expression-considered-harmful/
+- discussion: https://www.vistax64.com/threads/invoke-expression-vs.109699/
 
-- Capturing output of a command
+## Capturing output of a command
 
-    - essentially, just assign the result of the command invocation to a variable (Powershell > bash here, I think).
-    - Links:
+- essentially, just assign the result of the command invocation to a variable (Powershell > bash here, I think).
+- Links:
     
-        - discussion and notes: https://stackoverflow.com/questions/8097354/how-do-i-capture-the-output-into-a-variable-from-an-external-process-in-powershe
-        - https://stackoverflow.com/questions/8423368/how-to-capture-output-in-a-variable-rather-than-a-logfile
+    - discussion and notes: https://stackoverflow.com/questions/8097354/how-do-i-capture-the-output-into-a-variable-from-an-external-process-in-powershe
+    - https://stackoverflow.com/questions/8423368/how-to-capture-output-in-a-variable-rather-than-a-logfile
 
 # Program Control
 
