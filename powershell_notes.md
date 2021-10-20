@@ -247,6 +247,29 @@
 
     - from https://stackoverflow.com/questions/45689471/windows-iso-8601-timestamp
 
+### Date Math
+
+- Examples: https://devblogs.microsoft.com/powershell/the-wonders-of-date-math-using-windows-powershell/
+
+### Time Spans
+
+- Use `New-TimeSpan` commandlet to calculate amounts of time between dates.
+- Doc: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/new-timespan?view=powershell-7.1
+- Example:
+
+        $current = Get-Date
+        $end= Get-Date
+        $diff= New-TimeSpan -Start $current -End $end
+        Write-Output "Time difference is: $diff"
+
+- Notes:
+
+    - https://kontext.tech/column/scripting/258/calculate-time-difference-between-dates-in-powershell
+    - formatting TimeSpans:
+
+        - https://devblogs.microsoft.com/scripting/use-powershell-and-conditional-formatting-to-format-time-spans/
+        - https://jdhitsolutions.com/blog/powershell/7565/formatting-powershell-timespans/
+
 ## Strings
 
 - join string array into string: https://morgantechspace.com/2021/01/how-to-join-string-array-into-one-string-in-powershell.html
