@@ -1043,10 +1043,10 @@ Notes:
 ### `Get-FileHash`
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash
-- Example: `Get-FileHash <file_path> -Algorithm MD5`
+- Example: `Get-FileHash <file_path> -Algorithm SHA256`
 - WHERE:
 
-    - `-Algorithm` algorithms: “SHA256”, “MD5”, etc.
+    - `-Algorithm` algorithms: “SHA256”, “MD5” (not included in Windows anymore, it seems), etc.
 
 - RETURNS: an object where "Hash" inside contains the actual hash value.
 - Notes:
