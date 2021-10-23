@@ -1031,27 +1031,28 @@ Notes:
 ## Verifying file hashes
 
 - Checking hash values for files in Powershell:
-- `CertUtil`
 
-    - CertUtil -hashfile <file_path> <hash_algorithm>
-    - WHERE:
+### `CertUtil`
 
-        - <file_path> = path to file you want to hash.
-        - <hash_algorithm> = hash algorithm (“sha256”, “md5”, etc.)
+- CertUtil -hashfile <file_path> <hash_algorithm>
+- WHERE:
+
+    - <file_path> = path to file you want to hash.
+    - <hash_algorithm> = hash algorithm (“sha256”, “md5”, etc.)
 
 ### `Get-FileHash`
 
-    - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash
-    - Example: `Get-FileHash <file_path> -Algorithm MD5`
-    - WHERE:
+- https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash
+- Example: `Get-FileHash <file_path> -Algorithm MD5`
+- WHERE:
 
-        - `-Algorithm` algorithms: “SHA256”, “MD5”, etc.
+    - `-Algorithm` algorithms: “SHA256”, “MD5”, etc.
 
-    - RETURNS: an object where "Hash" inside contains the actual hash value.
-    - Notes:
+- RETURNS: an object where "Hash" inside contains the actual hash value.
+- Notes:
 
-        - looks like no way to check a file against its previously generated hash (like in sha256sum).
-        - commandlet to check if you have the hash value and algorithm: https://www.christopherkeim.com/post/verify-file-hash-with-powershell
+    - looks like no way to check a file against its previously generated hash (like in sha256sum).
+    - commandlet to check if you have the hash value and algorithm: https://www.christopherkeim.com/post/verify-file-hash-with-powershell
 
 ## Zip files
 
