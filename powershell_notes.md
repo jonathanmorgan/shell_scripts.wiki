@@ -61,7 +61,7 @@
     - how to run remote jobs: https://www.howtogeek.com/117192/how-to-run-powershell-commands-on-remote-computers/
     - overview: https://superuser.com/questions/643120/windows-powershell-screen-equivalent
     - MS - about PSSessions: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pssessions?view=powershell-7.2
-    - MS - `New-PSSessions` cmdlet: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/new-pssession?view=powershell-7.2
+    - MS - `New-PSSession` cmdlet: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/new-pssession?view=powershell-7.2
     - MS - Running Remote Commands: https://docs.microsoft.com/en-us/powershell/scripting/learn/remoting/running-remote-commands?view=powershell-7.2
 
 
