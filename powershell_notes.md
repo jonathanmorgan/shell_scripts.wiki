@@ -26,6 +26,9 @@
 ## running powershell scripts
 
 - https://adamtheautomator.com/run-powershell-script/
+
+### Using `Invoke-Command`
+
 - using `Invoke-Command`:
     
     - `Invoke-Command` documentation: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/invoke-command?view=powershell-7.1
@@ -35,12 +38,34 @@
         - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote_jobs?view=powershell-7.1
         - https://4sysops.com/archives/use-powershell-invoke-command-to-run-scripts-on-remote-computers/
 
+### In the background
+
 - in the background, in jobs (multi-threaded, not multi-process):
 
     - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_jobs?view=powershell-7.1&viewFallbackFrom=powershell-6
     - https://stackoverflow.com/questions/185575/powershell-equivalent-of-bash-ampersand-for-forking-running-background-proce
     - `Start-Job`: https://www.tutorialspoint.com/how-to-run-powershell-commands-in-background
     - for separate process, see "Processes --> Start-Process" below, on starting a separate PowerShell process and passing it a script to run, with parameters.
+
+### On remote computer, in `PSSession`
+
+- for working on remote computers, can help in some of the same ways that `screen` or `tmux` help on linux (persistent remote session, etc.).
+- Create sessions: `$pss = New-PSSession -ComputerName <computer_name> -Credential <username>`
+- will prompt for password
+- get existing sessions: `Get-PSSession` (`$pss = Get-PSSession`)
+- enter remote session: `Enter-PSSession -Id 3` (enter ID of session from calling `Get-Session`)
+- then, you can treat this session like an SSH session or something like that. It will persist on the remote machine even if the remote desktop on that machine would otherwise time you out after some minutes of inactivity.
+- Notes:
+    
+    - MS - about Remote Jobs: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote_jobs?view=powershell-7.2
+    - how to run remote jobs: https://www.howtogeek.com/117192/how-to-run-powershell-commands-on-remote-computers/
+    - overview: https://superuser.com/questions/643120/windows-powershell-screen-equivalent
+    - MS - about PSSessions: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pssessions?view=powershell-7.2
+    - MS - `New-PSSessions` cmdlet: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/new-pssession?view=powershell-7.2
+    - MS - Running Remote Commands: https://docs.microsoft.com/en-us/powershell/scripting/learn/remoting/running-remote-commands?view=powershell-7.2
+
+
+
 
 ## Operators
 
