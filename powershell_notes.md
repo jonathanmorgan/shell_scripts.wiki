@@ -55,6 +55,12 @@
 - get existing sessions: `Get-PSSession` (`$pss = Get-PSSession`)
 - enter remote session: `Enter-PSSession -Id 3` (enter ID of session from calling `Get-Session`)
 - then, you can treat this session like an SSH session or something like that. It will persist on the remote machine even if the remote desktop on that machine would otherwise time you out after some minutes of inactivity.
+- once done, close session using `Remove-PSSession`. Examples:
+    
+        Remove-PSSession -ComputerName <computer_name> -Id <ID>
+        Remove-PSSession -Session $pss
+        Remove-PSSession -Id 1
+
 - Notes:
     
     - MS - about Remote Jobs: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote_jobs?view=powershell-7.2
