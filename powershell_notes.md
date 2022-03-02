@@ -468,6 +468,16 @@
 
 - Get data from inside a file or object.: `Get-Content`
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-content?view=powershell-7.1
+
+Examples:
+- Read an entire file:
+
+        $config_json_string = Get-Content -Raw -LiteralPath "${config_file_path_in}"
+
+- Read an entire file that contains JSON, then convert it to an easy-to-uuse JSON object:
+
+        $config_json = Get-Content -Raw -LiteralPath "${config_file_path_in}" | ConvertFrom-Json
+
 - get last line (like linux `tail`!):
 
         Get-Content "${text_file_path}" -Tail 1
@@ -1116,6 +1126,9 @@ Tutorials:
 
 - `ConvertFrom-Json` documentation - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-7.1
 - Pipe to `ConvertFrom-Json` to convert a stream of characters that contains JSON into a JSON object model that is easier to interact with.
+
+        $config_json = Get-Content -Raw -LiteralPath "${config_file_path_in}" | ConvertFrom-Json
+
 - Usage, and good details on how it works under the hood: https://stackoverflow.com/questions/33520699/iterating-through-a-json-file-powershell
 
     - note: it is converting to a strange type of object that isn't super-easy or intuitive to work with.
