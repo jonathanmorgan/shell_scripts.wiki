@@ -731,6 +731,7 @@ Move file - `Move-Item`
 ## Processes
 
 - Process object: https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process?view=net-5.0
+- Get ID of currently running process: "`$PID`"
 - Get ID of a process you've started: https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process.id?view=net-5.0#System_Diagnostics_Process_Id
 
 ### `Start-Process`
