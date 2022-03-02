@@ -163,6 +163,90 @@
     - parameters declared in the function declaration (not inside the function): https://www.red-gate.com/simple-talk/sysadmin/powershell/how-to-use-parameters-in-powershell/
     - Advanced function parameters (includes details on inside function `param`): https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters?view=powershell-7.1
 
+- Example:
+
+        function choose_config_value()
+        {
+            [CmdletBinding()]
+            Param(
+                [Parameter( HelpMessage = "Value for this config property passed on command line." )]
+                $CommandLineValue,
+                [Parameter( HelpMessage = "Value for this config property from config file." )]
+                $ConfigValue,
+                [Parameter( HelpMessage = "Default value for this config property." )]
+                $DefaultValue,
+                [Parameter( HelpMessage = "(optional) Convert to a particular type?" )]
+                [string] $ConvertToType,
+                [Parameter( HelpMessage = "Turn on debug messages." )]
+                [switch] $OutputDebug
+            )
+
+            # return reference
+            $value_out = $null
+
+            # declare variables
+            $my_debug_flag = get_shared_debug
+            #$my_debug_flag = $true
+            $value_type = $null
+            $value_type_name = $null
+
+            if ( $OutputDebug.IsPresent -eq $true )
+            {
+                $my_debug_flag = $true
+            }
+
+            # got a command line value?
+            if ( ( $null -ne $CommandLineValue ) -and ( $CommandLineValue -ne "" ) )
+            {
+                # got command line value - this overrides config file.
+                $value_out = $CommandLineValue
+            }
+            elseif ( ( $null -ne $ConfigValue ) -and ( $ConfigValue -ne "" ) )
+            {
+                # got config file value - use it.
+                $value_out = $ConfigValue
+            }
+            else
+            {
+                # nothing set on command line or in config file - use default.
+                $value_out = $DefaultValue
+            }
+
+            # are we converting?
+            if ( $ConvertToType -eq $Script:CONVERT_TO_BOOLEAN )
+            {
+                # check if string
+                $value_type = $value_out.GetType()
+                $value_type_name = $value_type.Name
+                if ( $value_type_name -eq $Script:TYPE_NAME_STRING )
+                {
+
+                    # string - convert to boolean!
+                    $value_out = [System.Convert]::ToBoolean( $value_out )
+
+                }
+            }
+            elseif ( $ConvertToType -eq $Script:CONVERT_TO_INT )
+            {
+                # cast to integer
+                $value_out = [int]$value_out
+            }
+
+            # return it
+            if ( $my_debug_flag -eq $true )
+            {
+                Write-Host "Value: `"${value_out}`""
+                Write-Host "----> chosen from:"
+                Write-Host "- CLI: `"${CommandLineValue}`""
+                Write-Host "- config: `"${ConfigValue}`""
+                Write-Host "- default: `"${DefaultValue}`""
+                Write-Host "- ( Convert to: ${ConvertToType} )"
+            }
+
+            return $value_out
+
+        } #-- END function choose_config_value() --#
+
 # Variables
 
 - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_variables?view=powershell-7.1
