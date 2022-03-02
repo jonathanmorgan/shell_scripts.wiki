@@ -697,6 +697,30 @@ Move file - `Move-Item`
             # unexpected...
         }
 
+## for loop
+
+- from: https://adamtheautomator.com/powershell-for-loop/
+
+    - Many examples here.
+
+- syntax:
+
+        for (<Initial iterator value>; <Condition>; <Code to repeat>)
+        {
+            <Statement list>
+        }
+
+- example with integer index:
+
+        # loop to create $output_file_count files in output folder.
+        for ( $output_file_number = 1; $output_file_number -le $output_file_count; $output_file_number++ )
+        {
+            # write random file to output folder
+            $output_file_name = "${current_timestamp}-${output_file_number}"
+            $output_file_path = write_random_file "${output_file_name}" "${output_file_size_bytes}" "${rd_output_folder_path}"
+            Write-Host "--------> command output (file name = ${output_file_name}; file size = ${output_file_size_bytes}; output folder: ${rd_output_folder_path}):`n${output_file_path}"
+        }
+
 ## for-each
 
 - `foreach` language construct: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_foreach?view=powershell-7.1
