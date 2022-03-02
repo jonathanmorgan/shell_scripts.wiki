@@ -119,7 +119,7 @@
     - https://duckduckgo.com/?t=ffab&q=powershell+params+output+help+text&ia=web
     - comment-based help: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comment_based_help?view=powershell-7.1
 
-## Script
+## Script Parameters
 
 - basics: https://jmmv.dev/2020/10/powershell-cmdlet-params.html
 - parameters must be first in script.
@@ -156,7 +156,7 @@
 
         Write-Host "params: debug_flag = ${debug_flag}; cleanup_flag = ${cleanup_flag}; output_file_path = ${output_file_path}"
 
-## Functions
+## Function Parameters
 
 - Notes:
 
