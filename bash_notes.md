@@ -912,7 +912,7 @@ Notes:
                 echo "var is set to '$1'"
             fi
 
-    - is _populated/set_ - use "-n" (is variable populated/set? true = set, false = not set):
+    - is _populated/set_ - use "-n" (is variable a non-zero-length string/populated/set? true = set, false = not set):
 
             if [ -n "${1}" ]
             then
