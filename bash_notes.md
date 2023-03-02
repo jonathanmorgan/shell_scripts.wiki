@@ -11,6 +11,7 @@
     - [Arrays](#Arrays)
 
         - [declare an array](#declare-an-array)
+        - [create array from output of a command](#create-array-from-output-of-a-command)
         - [add items to array](#add-items-to-array)
         - [length of array](#length-of-array)
         - [check if array is empty](#check-if-array-is-empty)
@@ -229,6 +230,14 @@ Notes:
     # OR use "declare" command:
     declare -a my_array
 
+### create array from output of a command
+
+To create an array from command output, place the call to the command inside parentheses before assigning it to a variable. Example:
+
+    item_array=( $( ls -al ) )
+
+- [https://stackoverflow.com/questions/9449417/how-do-i-assign-the-output-of-a-command-into-an-array](https://stackoverflow.com/questions/9449417/how-do-i-assign-the-output-of-a-command-into-an-array)
+
 ### add items to array
 
 To add an item at a particular index in an array (0-indexed), use square bracket notation after the name of the array to referene the particular index, then "=", then the value.
@@ -331,6 +340,12 @@ From: [https://stackoverflow.com/questions/15028567/get-the-index-of-a-value-in-
 
         # store in variable.
         item_string=$( IFS='|';echo "${item_array[*]}";IFS=$' \t\n' )
+
+- Notes:
+
+    - [https://stackoverflow.com/questions/13470413/converting-a-bash-array-into-a-delimited-string](https://stackoverflow.com/questions/13470413/converting-a-bash-array-into-a-delimited-string
+    - more detailed notes and options: [https://dev.to/meleu/how-to-join-array-elements-in-a-bash-script-303a](https://dev.to/meleu/how-to-join-array-elements-in-a-bash-script-303a)
+    - meh: [https://stackoverflow.com/questions/22124417/bash-using-ifs-to-join-an-array-into-a-string](https://stackoverflow.com/questions/22124417/bash-using-ifs-to-join-an-array-into-a-string)
 
 ## Booleans
 
