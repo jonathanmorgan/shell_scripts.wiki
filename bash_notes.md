@@ -553,6 +553,24 @@ The simplest option is to put a dollar reference to the variable in your script:
 
 You can also use eval: `eval "$command_variable"`
 
+If you put all the parts of the command (parameters, too) in an array, you can concatenate the values with " " and run the command by combining the array items into a string. Example:
+
+        #!/bin/bash
+
+        echo "AVR-GCC"
+        elf="main.elf"
+        c="main.c"
+        gcc="avr-gcc"
+        options=( "-mmcu=atmega128" "-Wall" -"Os" )
+        command=( "$gcc" "${options[@]}" -o "$elf" "$c" )
+        # execute it:
+        "${command[@]}"
+
+    - from:
+
+        - [https://stackoverflow.com/questions/19786149/execute-command-as-a-string-in-bash](https://stackoverflow.com/questions/19786149/execute-command-as-a-string-in-bash)
+        - [https://stackoverflow.com/questions/2005192/how-to-execute-a-bash-command-stored-as-a-string-with-quotes-and-asterisk](https://stackoverflow.com/questions/2005192/how-to-execute-a-bash-command-stored-as-a-string-with-quotes-and-asterisk)
+
 - More options: [https://stackoverflow.com/questions/33387263/invoke-function-whose-name-is-stored-in-a-variable-in-bash](https://stackoverflow.com/questions/33387263/invoke-function-whose-name-is-stored-in-a-variable-in-bash)
 
 ### sleep command
