@@ -1447,3 +1447,16 @@ More information:
             fi
 
         } #-- END function run() --#
+
+# Other commands
+
+## jq - parse JSON
+
+- install from conda-forge: [https://anaconda.org/conda-forge/jq](https://anaconda.org/conda-forge/jq)
+- jq home: [https://stedolan.github.io/jq/](https://stedolan.github.io/jq/)
+- using jq:
+
+    - [https://stackoverflow.com/questions/1955505/parsing-json-with-unix-tools](https://stackoverflow.com/questions/1955505/parsing-json-with-unix-tools)
+    - [https://stackoverflow.com/questions/44032450/parse-through-json-using-only-bash](https://stackoverflow.com/questions/44032450/parse-through-json-using-only-bash)
+    - [https://www.howtogeek.com/529219/how-to-parse-json-files-on-the-linux-command-line-with-jq/](https://www.howtogeek.com/529219/how-to-parse-json-files-on-the-linux-command-line-with-jq/)
+    - software/project home: [https://stedolan.github.io/jq/](https://stedolan.github.io/jq/)
