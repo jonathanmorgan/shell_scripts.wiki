@@ -392,23 +392,23 @@ Bash File Testing
 
 Example - How to use:
 
-> #!/bin/bash
-> file=./file
-> if [ -e "$file" ]; then
->     echo "File exists"
-> else 
->     echo "File does not exist"
-> fi 
+    #!/bin/bash
+    file=./file
+    if [ -e "$file" ]; then
+        echo "File exists"
+    else 
+        echo "File does not exist"
+    fi 
 
-> A test expression can be negated by using the ! operator
+A test expression can be negated by using the ! operator
 
-> #!/bin/bash
-> file=./file
-> if [ ! -e "$file" ]; then
->     echo "File does not exist"
-> else 
->     echo "File exists"
-> fi 
+    #!/bin/bash
+    file=./file
+    if [ ! -e "$file" ]; then
+        echo "File does not exist"
+    else 
+        echo "File exists"
+    fi 
 
 from: [https://stackoverflow.com/questions/638975/how-do-i-tell-if-a-file-does-not-exist-in-bash](https://stackoverflow.com/questions/638975/how-do-i-tell-if-a-file-does-not-exist-in-bash)
 
