@@ -17,6 +17,7 @@
         - [reference item in array](#reference-item-in-array)
         - [loop over indices in an array](#loop-over-indices-in-an-array)
         - [loop over items in an array](#loop-over-items-in-an-array)
+        - [combine array items into string](#combine-array-items-into-string)
 
     - [Booleans](#Booleans)
 
@@ -319,6 +320,17 @@ From: [https://stackoverflow.com/questions/15028567/get-the-index-of-a-value-in-
     do
         echo $item
     done
+
+### combine array items into string
+
+- Space delimited: `item_string="${item_array[*]}"`
+- Other delimiters require the "IFS" shell variable. Example of "|":
+
+        # output to standard out
+        IFS='|';echo "${item_array[*]}";IFS=$' \t\n'
+
+        # store in variable.
+        item_string=$( IFS='|';echo "${item_array[*]}";IFS=$' \t\n' )
 
 ## Booleans
 
