@@ -46,6 +46,7 @@
     - [Paths](#Paths)
 
         - [check if file or directory exists](#check-if-file-or-directory-exists)
+        - [Strip last directory off of path](#Strip-last-directory-off-of-path)
         - [Convert relative path to absolute](#Convert-relative-path-to-absolute)
         - [Create directory if it does not exist](#Create-directory-if-it-does-not-exist)
         - [Get folder where script lives](#Get-folder-where-script-lives)
@@ -548,7 +549,13 @@ Notes:
             fi
 
 - To check the opposite (does not exist), you put a "`!`" in front of the "`-f`", "`-d`", or "`-L`", separated before and after by a space. You can also put the "`!`" in front of the brackets, separated by a space, to negate the entire test.
+- more operators you can use: [bash file testing operators](#bash-file-testing-operators)
 
+### Strip last directory off of path
+
+Use the `dirname` command - it accepts a path, removes the right-most item in the path, and returns the result.
+
+- From: [https://unix.stackexchange.com/questions/28771/how-to-remove-last-part-of-a-path-in-bash](https://unix.stackexchange.com/questions/28771/how-to-remove-last-part-of-a-path-in-bash)
 
 ### Convert relative path to absolute
 
