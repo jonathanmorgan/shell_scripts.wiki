@@ -1353,6 +1353,19 @@ Notes:
 
     - The /Z and /O (or /X) options conflict: cannot copy security in restartable mode.
 
+### robocopy (NT xcopy)
+
+Robocopy is an updated version of xcopy with many additional features. I think it works the same as xcopy for existing command strings...?
+
+Documentation:
+
+- https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy
+- https://petri.com/robocopy-complete-guide/
+
+Other notes:
+
+- https://stackoverflow.com/questions/24121046/difference-between-xcopy-and-robocopy/24132239#comment90581885_24121244
+
 ### rsync
 
 - a - archive (-rlptgoD, no -AXUNH)
