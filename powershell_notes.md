@@ -1318,7 +1318,7 @@ Running a SAS program inside a powershell script:
 
         - includes link to `Invoke-Process` custom commandlet...
 
-## xcopy (and rsync)
+## xcopy (and robocopy and rsync)
 
 ### xcopy
 
